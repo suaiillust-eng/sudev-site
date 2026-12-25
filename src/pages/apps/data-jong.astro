@@ -1,0 +1,307 @@
+---
+/**
+ * データ雀の専用 HP（/apps/data-jong/）。
+ * 見た目は styles/data-jong.css。景色の絵（卓とスマホ）と牌は Blender で描いた物（作り方はデータ雀のリポジトリの marketing/site-art/）。
+ * 画面はすべて見本の名前と成績。ポイントの合計や「収支」は写さない。
+ */
+import Base from '../../layouts/Base.astro';
+import StoreBadges from '../../components/StoreBadges.astro';
+import RequestForm from '../../components/RequestForm.astro';
+import { apps, appBySlug, type App } from '../../data/apps';
+import { site } from '../../data/site';
+import { withBase } from '../../lib/url';
+import '../../styles/data-jong.css';
+
+const app = appBySlug('data-jong')!;
+const img = (name: string) => withBase(`/apps/data-jong/site/${name}`);
+const POLICY = 'https://suaiillust-eng.github.io/privacy-policy/';
+
+/** データ雀の X。アカウントができたら @ なしで入れる（空のあいだは出さない） */
+const xHandle = '';
+
+/** 記録できるデータ。premium の組はプレミアム会員で見られる */
+const stats: { name: string; items: string[]; premium?: boolean }[] = [
+  { name: '基本成績', items: ['対戦数', '平均着順', '1着率', '2着率', '3着率', '4着率', '直近の順位推移', 'ポイント', '平均ポイント'] },
+  { name: '立直と和了', items: ['立直率', '立直平均打点', '立直時和了率', '和了率', '和了平均打点', '和了時立直割合', '和了時ダマ割合', 'ダマ平均打点'] },
+  { name: '副露と守り', items: ['副露率', '副露平均打点', '放銃率', '平均放銃', '立直なし放銃率', '流局時聴牌率'] },
+  { name: '席と相手', items: ['東家スタートの平均着順', '南家スタートの平均着順', '西家スタートの平均着順', '北家スタートの平均着順', '相手ごとの直対'] },
+  { name: '素点', items: ['終了時平均素点', '最大素点', '飛び率'] },
+  { name: 'くらべる', items: ['全体の平均', '仲間との比較', 'ポイントの推移', '獲得期待'] },
+  { name: '立直・副露をくわしく', items: ['立直時放銃率', '副露時和了率', '副露時放銃率', '平均副露回数'], premium: true },
+];
+
+const more = [
+  { title: '三人麻雀にも対応', body: '四人麻雀と三人麻雀の両方で使えます。持ち点・ウマ・オカも、いつものルールに。' },
+  { title: 'アプリの外で打った対局も', body: 'ふつうに点棒で打った日の結果も、あとから入れて同じ成績にまとめられます。' },
+  { title: '夜遅くまで打っても1日分', body: '日付が変わっても、続けて打った対局は、始めた日の記録としてまとまります。' },
+  { title: 'サイコロつき', body: '卓にサイコロがなくても、画面のサイコロを振って始められます。' },
+];
+
+const steps = [
+  { tile: 'haku', title: '名前を登録する', body: '一緒に打つ人の名前を入れます。アカウントの登録はいりません。' },
+  { tile: 'hatsu', title: '卓の真ん中に置いて打つ', body: '上がったら「上がり」を押して、点数を選ぶだけ。点数の移動は自動で計算します。' },
+  { tile: 'chun', title: '終わったら保存する', body: '半荘の結果が成績にたまります。打つほど、自分の麻雀が見えてきます。' },
+];
+
+const free = ['点数表示・点数の自動計算', '対局の記録と基本の集計', '共有の記録 1件まで', '名前の登録 10人まで', '直近100半荘まで表示・集計'];
+const premium = ['広告が消える', '履歴の表示・集計が無制限', '立直・副露のくわしいデータ', '順位推移を50半荘まで表示', '分析する範囲を選べる', '共有の記録を複数・名前の登録は50人まで'];
+
+const faq = [
+  { q: 'スマホは何台いりますか？', a: '1台で使えます。卓の真ん中に置くと、4人それぞれの向きに点数が出ます。' },
+  { q: 'アカウントの登録は必要ですか？', a: 'いりません。入れたらすぐに使えます。記録は端末の中に保存されます。' },
+  { q: '仲間と記録を共有するには？', a: '記録先を「共有モード」にすると、共有のコードが出ます。それを仲間に伝えるだけで、同じ記録を見たり、書き加えたりできます。' },
+  { q: '無料でどこまで使えますか？', a: '点数表示も、対局の記録も、基本の集計も無料で使えます。詳細データへの反映には、動画広告を見るか、プレミアム会員になる必要があるものがあります。' },
+  { q: 'iPhone で買った会員は、Android でも使えますか？', a: '購入は App Store と Google Play で別々です。iPhone と Android の間では引き継がれません。' },
+  { q: 'アプリの中で麻雀を打てますか？', a: '打てません。実際に卓を囲んで打つ麻雀のための、点数表示と成績記録のアプリです。' },
+];
+
+/** SULab の麻雀のアプリを主役に、ほかのアプリは小さく並べる */
+const mahjong = ['mahjong-league', 'combo-keisan', 'takken'].map(appBySlug).filter((a): a is App => Boolean(a));
+const others = apps.filter((a) => a.slug !== app.slug && !mahjong.includes(a));
+---
+
+<Base
+  title="データ雀｜リアル麻雀の成績記録アプリ"
+  description="豊富なデータが取れる。点棒不要・点数表示機能付き。実際に卓を囲む麻雀のためのアプリです。iPhone・Android 対応。"
+  path="/apps/data-jong"
+  ogImage="/apps/data-jong/site/card.png"
+  solo={{ bodyClass: 'dj', icon: '/apps/data-jong/site/icon.png', themeColor: '#0b2c1c', siteName: 'データ雀' }}
+>
+  <header class="dj-bar" id="top">
+    <div class="dj-wrap dj-bar-in">
+      <a class="dj-name" href="#top"><img src={withBase(app.icon)} alt="" width="34" height="34" />データ雀</a>
+      <nav aria-label="ページの中">
+        <a class="pc" href="#features">できること</a>
+        <a class="pc" href="#data">データ</a>
+        <a class="pc" href="#howto">使い方</a>
+        <a class="pc" href="#faq">よくある質問</a>
+        <a class="dj-tag" href="#download">ダウンロード</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="dj-hero" aria-label="データ雀">
+      <picture>
+        <source media="(max-width: 760px)" srcset={img('hero-tall.webp')} width="1170" height="2000" />
+        <img class="dj-hero-img" src={img('hero.webp')} alt="麻雀卓の真ん中に置いたスマホに、4人の点数が表示されている" width="2400" height="1350" fetchpriority="high" />
+      </picture>
+      <div class="dj-wrap dj-hero-copy">
+        <p class="dj-stamp">リアル麻雀のアプリ</p>
+        <h1>データ雀</h1>
+        <p class="dj-lead"><span>点棒いらずの、点数表示。</span><span>打つほどたまる、自分のデータ。</span></p>
+        <StoreBadges app={app} />
+        <p class="dj-small">iPhone・Android 対応／基本無料（一部機能はプレミアム）</p>
+      </div>
+    </section>
+
+    <section class="dj-paper" id="features">
+      <div class="dj-wrap">
+        <div class="dj-head">
+          <h2>データ雀で、できること</h2>
+          <p>卓に置いて打つ。終わったら振り返る。その両方が、1台でできます。</p>
+        </div>
+
+        <article class="dj-kyoku">
+          <div class="dj-txt">
+            <p class="dj-no"><img src={img('m1.webp')} alt="" width="72" height="84" loading="lazy" /><span>東一局</span></p>
+            <h3>スマホ1台を置けば、<br />点棒いらず。</h3>
+            <p>全員の点数が、それぞれの席の向きに出ます。上がりを入れれば、点数の移動も、本場も、立直の供託も自動で計算。自分の点数を押せば、全員との点差もすぐに分かります。</p>
+          </div>
+          <div class="dj-pic dj-two">
+            <figure class="dj-phone back"><img src={img('match-diff.webp')} alt="全員との点差を表示した画面" width="720" height="1600" loading="lazy" /></figure>
+            <figure class="dj-phone"><img src={img('match.webp')} alt="4人の点数を表示した画面" width="720" height="1600" loading="lazy" /></figure>
+          </div>
+        </article>
+
+        <article class="dj-kyoku flip">
+          <div class="dj-txt">
+            <p class="dj-no"><img src={img('m2.webp')} alt="" width="72" height="84" loading="lazy" /><span>東二局</span></p>
+            <h3>打った麻雀が、<br />40項目以上のデータに。</h3>
+            <p>着順分布、順位の推移、立直率、副露率、和了率、放銃率。いつもの麻雀を記録するだけで、打ち方のクセが数字とグラフで見えてきます。</p>
+          </div>
+          <div class="dj-pic dj-over">
+            <figure class="dj-phone cut"><img src={img('detail.webp')} alt="着順分布と順位推移のグラフ" width="720" height="1326" loading="lazy" /></figure>
+            <figure class="dj-card"><img src={img('card-style.webp')} alt="立直率・副露率・和了率・放銃率などの一覧" width="900" height="730" loading="lazy" /></figure>
+          </div>
+        </article>
+
+        <article class="dj-kyoku">
+          <div class="dj-txt">
+            <p class="dj-no"><img src={img('m3.webp')} alt="" width="72" height="84" loading="lazy" /><span>東三局</span></p>
+            <h3>得意な席も、<br />あの人との相性も。</h3>
+            <p>東家で始まると強い？　あの人にはいつも負けている？　席別の平均着順と、相手ごとの直対記録で、なんとなくの感覚を確かめられます。</p>
+          </div>
+          <div class="dj-pic dj-cards">
+            <figure class="dj-card"><img src={img('card-seat.webp')} alt="東家・南家・西家・北家で始めたときの平均着順" width="900" height="270" loading="lazy" /></figure>
+            <figure class="dj-card"><img src={img('card-direct.webp')} alt="選んだ相手との直対の記録" width="900" height="190" loading="lazy" /></figure>
+          </div>
+        </article>
+
+        <article class="dj-kyoku flip">
+          <div class="dj-txt">
+            <p class="dj-no"><img src={img('m4.webp')} alt="" width="72" height="84" loading="lazy" /><span>東四局</span></p>
+            <h3>仲間と、<br />同じ記録を見る。</h3>
+            <p>共有のコードを伝えるだけで、サークルやいつもの仲間と同じ記録を見られます。誰かが入れた対局も、同じ記録にまとまります。全体の平均や、仲間の成績との比較もできます。</p>
+          </div>
+          <div class="dj-pic">
+            <figure class="dj-phone cut"><img src={img('compare.webp')} alt="全体の平均と自分の成績をくらべた画面" width="720" height="1326" loading="lazy" /></figure>
+          </div>
+        </article>
+
+        <ul class="dj-more">
+          {more.map((m) => (<li><h3>{m.title}</h3><p>{m.body}</p></li>))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="dj-felt" id="data">
+      <div class="dj-wrap">
+        <div class="dj-head">
+          <h2>記録できるデータ</h2>
+          <p>対局を保存するたびに、自動で集計します。</p>
+        </div>
+        <div class="dj-stats">
+          {stats.map((g) => (
+            <section class:list={[g.premium && 'is-premium']}>
+              <h3>{g.name}{g.premium && <small>プレミアム</small>}</h3>
+              <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="dj-paper alt" id="movie">
+      <div class="dj-wrap dj-movie">
+        <div>
+          <h2>19秒で分かる、データ雀</h2>
+          <p>成績の画面と、卓に置いて使うようすを、短い動画にまとめました。</p>
+        </div>
+        <figure>
+          <div class="dj-video">
+            <video src={img('pr.mp4')} poster={img('pr-poster.webp')} playsinline preload="none" width="540" height="960" aria-label="データ雀の紹介動画（19秒・音楽あり）"></video>
+            <button type="button" aria-label="動画を再生する（音楽が流れます）"></button>
+          </div>
+          <figcaption>音楽が流れます（19秒）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="dj-paper" id="howto">
+      <div class="dj-wrap">
+        <div class="dj-head"><h2>使い方は、3つだけ</h2></div>
+        <ol class="dj-steps">
+          {steps.map((s, i) => (
+            <li>
+              <img src={img(`${s.tile}.webp`)} alt="" width="96" height="112" loading="lazy" />
+              <h3><span>{i + 1}</span>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="dj-paper alt" id="plan">
+      <div class="dj-wrap">
+        <div class="dj-head">
+          <h2>基本は、無料で</h2>
+          <p>もっと深く振り返りたくなったら、プレミアム会員をどうぞ。</p>
+        </div>
+        <div class="dj-plans">
+          <section><h3>無料</h3><ul>{free.map((f) => <li>{f}</li>)}</ul></section>
+          <section class="is-premium"><h3>プレミアム会員</h3><ul>{premium.map((f) => <li>{f}</li>)}</ul></section>
+        </div>
+        <p class="dj-note">無料版には広告が出ます。プレミアム会員は自動更新のサブスクリプションで、料金は、アプリの中とストアのページに出ます。</p>
+      </div>
+    </section>
+
+    <section class="dj-paper" id="faq">
+      <div class="dj-wrap dj-narrow">
+        <div class="dj-head"><h2>よくある質問</h2></div>
+        <div class="dj-faq">
+          {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+        </div>
+      </div>
+    </section>
+
+    <section class="dj-felt dj-dl" id="download">
+      <div class="dj-wrap">
+        <img src={withBase(app.icon)} alt="" width="112" height="112" loading="lazy" />
+        <h2>次の麻雀から、記録しよう。</h2>
+        <StoreBadges app={app} />
+        <p class="dj-small">iPhone・Android 対応／基本無料（一部機能はプレミアム）</p>
+        {xHandle && <a class="dj-x" href={`https://x.com/${xHandle}`} target="_blank" rel="noopener">X で、お知らせしています</a>}
+      </div>
+    </section>
+
+    <section class="dj-paper" id="request">
+      <div class="dj-wrap dj-narrow">
+        <div class="dj-head"><h2>ほしい機能を、教えてください</h2></div>
+        <RequestForm compact app={app} />
+      </div>
+    </section>
+
+    <section class="dj-paper alt" id="apps">
+      <div class="dj-wrap">
+        <div class="dj-head">
+          <h2>SULab の麻雀アプリ</h2>
+          <p>データ雀をつくっている SULab には、ほかにも麻雀のアプリがあります。</p>
+        </div>
+        <ul class="dj-apps">
+          {mahjong.map((a) => (
+            <li style={`--c:${a.accent}`} class:list={[a.slug === 'takken' && 'is-wide']}>
+              <a href={withBase(`/apps/${a.slug}/`)}>
+                <div class="shot">{a.screenshots[0] && <img src={withBase(a.screenshots[0].src)} alt="" loading="lazy" />}</div>
+                <div class="t">
+                  <img src={withBase(a.icon)} alt="" width="56" height="56" loading="lazy" />
+                  <div><h3>{a.name}</h3><p class="tl">{a.tagline}</p></div>
+                </div>
+                <p>{a.summary}</p>
+                <span>くわしく見る</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h3 class="dj-sub">麻雀のほかのアプリ</h3>
+        <ul class="dj-others">
+          {others.map((a) => (
+            <li><a href={withBase(`/apps/${a.slug}/`)}><img src={withBase(a.icon)} alt="" width="40" height="40" loading="lazy" />{a.name}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dj-foot">
+    <div class="dj-wrap">
+      <p class="dj-foot-name">データ雀</p>
+      <nav aria-label="データ雀について">
+        <a href={POLICY}>プライバシーポリシー</a>
+        <a href={`${POLICY}terms.html`}>利用規約</a>
+        <a href={`${POLICY}data-jong-delete.html`}>データの削除</a>
+        <a href={withBase('/contact/')}>お問い合わせ</a>
+        <a href={withBase('/')}>{site.name} のサイト</a>
+      </nav>
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p class="credit">画面の名前と成績は見本です。Apple、Appleのロゴ、App Storeは、米国および他の国々で登録されたApple Inc.の商標です。Google PlayおよびGoogle PlayロゴはGoogle LLCの商標です。</p>
+    </div>
+  </footer>
+
+  <script>
+    const v = document.querySelector<HTMLVideoElement>('.dj-video video');
+    const b = document.querySelector<HTMLButtonElement>('.dj-video button');
+    b?.addEventListener('click', () => { if (v) { v.controls = true; v.play(); b.hidden = true; } });
+    v?.addEventListener('ended', () => { if (b) { v.controls = false; v.load(); b.hidden = false; } });
+
+    // 見えたら、ふわっと出す（動きを減らす設定の人と、動かない環境では最初から見えている）
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const els = document.querySelectorAll('.dj-kyoku, .dj-more li, .dj-stats > section, .dj-steps li, .dj-plans > section, .dj-apps > li');
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); } });
+    }
+  </script>
+</Base>

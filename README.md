@@ -189,6 +189,13 @@ export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
 アプリごとのアクセント（`--app-accent`）から派生する色も `--accent-text` などの
 トークン経由なので、テーマを変えても明るさが自動で合う。
 
+## 共有したときのカード（OGP）
+
+X などにリンクを貼ったときの画像は、アプリごとに別にしてある（1200×630）。
+データ雀は `public/apps/data-jong/site/card.png`（広告のリンク先のページと共用）、ほかは `public/apps/<slug>/card.jpg`、それ以外のページは共通の `public/og.jpg`。
+アプリを足したり、名前・一言・アイコン・1 枚目の画面を変えたりしたら `python3 scripts/generate-cards.py` を実行する
+（データ雀も作り直すときは、引数に `~/mahjong-score-expo/marketing/play-store/raw` を渡す）。
+
 ## アクセス計測（自分の閲覧は必ず除外する）
 
 `src/layouts/Base.astro` 末尾のスクリプトが、ページ閲覧・クリックを Cloudflare Worker
@@ -208,6 +215,16 @@ export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
   `e805451691844e119ddd13f3fa5f16d0`）から `pv:*` / `siteday:*` / `sitetotal` の
   キーを削除する（`req:*` は「ご要望」データなので消さないこと）。管制室側の
   `stats/hp` ドキュメントも合わせて更新が必要。
+
+## データ雀の専用 HP
+
+`/apps/data-jong/` だけは、ほかのアプリの共通のページ（`[slug].astro`）ではなく、専用の HP（`src/pages/apps/data-jong.astro`・`src/styles/data-jong.css`）。
+サイトのヘッダーとフッターは出さず、`Base.astro` の `solo` でタブのアイコンやタイトルもデータ雀のものにしている。
+
+- 機能・データの一覧・無料とプレミアムのちがい・質問は、`data-jong.astro` の上のほうの一覧を直す（`apps.ts` の `features` は使わない）
+- データ雀の X ができたら、`data-jong.astro` の `xHandle` に @ なしで入れる（空のあいだは出ない）
+- 「SULab の麻雀アプリ」は `mahjong` の並び。それ以外のアプリは下に小さく出る
+- 画像と動画は `public/apps/data-jong/site/`（作り直しは `~/mahjong-score-expo/marketing/site-art/build.sh`）。画面は見本の名前と成績だけを使い、ポイントの合計や「収支」は写さない
 
 ## 広告のリンク先（端末で振り分けるページ）
 

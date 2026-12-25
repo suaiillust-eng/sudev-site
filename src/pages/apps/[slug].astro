@@ -8,7 +8,8 @@ import { apps, type App } from '../../data/apps';
 import { withBase } from '../../lib/url';
 
 export function getStaticPaths() {
-  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+  // データ雀は専用の HP（data-jong.astro）
+  return apps.filter((app) => app.slug !== 'data-jong').map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 
 interface Props {
@@ -24,6 +25,7 @@ const related = apps.filter((a) => a.slug !== app.slug).slice(0, 3);
   title={app.name}
   description={`${app.name}｜${app.tagline}。${app.summary}`}
   path={`/apps/${app.slug}`}
+  ogImage={`/apps/${app.slug}/card.jpg`}
 >
   <article>
     <section class="head" style={`--app-accent:${app.accent}`}>

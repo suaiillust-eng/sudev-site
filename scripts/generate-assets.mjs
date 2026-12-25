@@ -66,8 +66,8 @@ const bg = `
   <rect width="${W}" height="${H}" fill="url(#g1)"/>
   <rect width="${W}" height="${H}" fill="url(#g2)"/>
   <rect width="${W}" height="${H}" fill="url(#g3)"/>
-  <text x="84" y="286" font-family="Helvetica, Arial, sans-serif" font-size="132" font-weight="bold" fill="url(#txt)" letter-spacing="-3">SUdev</text>
-  <text x="90" y="352" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#a2a8b4">Apps made by SUdev.</text>
+  <text x="84" y="286" font-family="Helvetica, Arial, sans-serif" font-size="132" font-weight="bold" fill="url(#txt)" letter-spacing="-3">SULab</text>
+  <text x="90" y="352" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#a2a8b4">Apps made by SULab.</text>
   <rect x="84" y="560" width="120" height="4" rx="2" fill="#5b8cff"/>
 </svg>`;
 
