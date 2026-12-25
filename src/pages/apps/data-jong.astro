@@ -16,8 +16,8 @@ const app = appBySlug('data-jong')!;
 const img = (name: string) => withBase(`/apps/data-jong/site/${name}`);
 const POLICY = 'https://suaiillust-eng.github.io/privacy-policy/';
 
-/** データ雀の X。アカウントができたら @ なしで入れる（空のあいだは出さない） */
-const xHandle = '';
+/** データ雀の X（@ なし。空にすると出さない） */
+const xHandle = 'datajan_app';
 
 /** 記録できるデータ。premium の組はプレミアム会員で見られる */
 const stats: { name: string; items: string[]; premium?: boolean }[] = [

@@ -222,7 +222,7 @@ X などにリンクを貼ったときの画像は、アプリごとに別にし
 サイトのヘッダーとフッターは出さず、`Base.astro` の `solo` でタブのアイコンやタイトルもデータ雀のものにしている。
 
 - 機能・データの一覧・無料とプレミアムのちがい・質問は、`data-jong.astro` の上のほうの一覧を直す（`apps.ts` の `features` は使わない）
-- データ雀の X ができたら、`data-jong.astro` の `xHandle` に @ なしで入れる（空のあいだは出ない）
+- データ雀の X（@datajan_app）は、`data-jong.astro` の `xHandle` に @ なしで入れてある（空にすると出ない）
 - 「SULab の麻雀アプリ」は `mahjong` の並び。それ以外のアプリは下に小さく出る
 - 画像と動画は `public/apps/data-jong/site/`（作り直しは `~/mahjong-score-expo/marketing/site-art/build.sh`）。画面は見本の名前と成績だけを使い、ポイントの合計や「収支」は写さない
 
