@@ -29,6 +29,11 @@ const isDev = app.status === 'development';
           App Store で見る
         </a>
       )}
+      {app.googlePlayUrl && (
+        <a class="store" href={app.googlePlayUrl} target="_blank" rel="noopener">
+          Google Play で見る
+        </a>
+      )}
     </div>
   </div>
 </article>

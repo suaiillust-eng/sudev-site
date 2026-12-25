@@ -1,7 +1,7 @@
 ---
 import type { App } from '../data/apps';
 import AppIcon from './AppIcon.astro';
-import AppStoreButton from './AppStoreButton.astro';
+import StoreBadges from './StoreBadges.astro';
 import AppVisual from './AppVisual.astro';
 import { withBase } from '../lib/url';
 
@@ -33,7 +33,7 @@ const { app, lead = false, index } = Astro.props;
 
     <div class="actions">
       <a class="btn btn-ghost" href={withBase(`/apps/${app.slug}`)}>詳しく見る</a>
-      <AppStoreButton href={app.appStoreUrl} appName={app.name} slug={app.slug} />
+      <StoreBadges app={app} />
     </div>
   </div>
 
@@ -119,7 +119,8 @@ const { app, lead = false, index } = Astro.props;
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
     margin-top: 22px;
   }
 

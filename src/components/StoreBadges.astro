@@ -1,0 +1,39 @@
+---
+import AppStoreButton from './AppStoreButton.astro';
+import type { App } from '../data/apps';
+import { withBase } from '../lib/url';
+
+/**
+ * ストアへのリンク。Google Play にもあるアプリは、公式のバッジを 2 つ並べる。
+ * 公式の決まり: App Store（黒）を先に置く・同じ高さ・まわりに高さの 1/4 以上の余白・色や形を変えない・動かさない。
+ */
+interface Props {
+  app: App;
+}
+const { app } = Astro.props;
+---
+
+{
+  app.appStoreUrl && app.googlePlayUrl ? (
+    <div class="store-badges">
+      <a href={app.appStoreUrl} target="_blank" rel="noopener" data-track-slug={app.slug}>
+        <img src={withBase('/brand/badges/app-store-ja.svg')} width="131" height="48" alt={`${app.name} を App Store からダウンロード`} />
+      </a>
+      <a href={app.googlePlayUrl} target="_blank" rel="noopener">
+        <img src={withBase('/brand/badges/google-play-ja.png')} width="162" height="48" alt={`${app.name} を Google Play で手に入れよう`} />
+      </a>
+    </div>
+  ) : (
+    <AppStoreButton href={app.appStoreUrl} appName={app.name} slug={app.slug} />
+  )
+}
+
+<style>
+  .store-badges { display: flex; flex-wrap: wrap; gap: 14px; }
+  .store-badges a { display: block; border-radius: 8px; }
+  .store-badges img { display: block; width: auto; height: 48px; }
+  @media (max-width: 420px) {
+    .store-badges { gap: 11px; }
+    .store-badges img { height: 42px; }
+  }
+</style>

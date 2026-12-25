@@ -141,6 +141,12 @@ export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
 該当アプリの `appStoreUrl` に実際の URL を入れる。空文字のあいだは App Store ボタンが
 出ず、詳細ページに「準備中です」と表示される。
 
+### Google Play のリンクを設定する
+
+該当アプリの `googlePlayUrl` に URL を入れると、App Store のボタンの代わりに、App Store と Google Play の公式バッジが並ぶ
+（`src/components/StoreBadges.astro`・画像は `public/brand/badges/`。広告のリンク先のページと共用）。
+あわせて `platforms` に 'Android' を足し、`notice` のテスター募集を消す。バッジの色や形は変えない。
+
 ### X アカウント・問い合わせ先を設定する
 
 `src/data/site.ts` の `xHandle`（@ なし）と `contactEmail` を埋める。空のあいだは

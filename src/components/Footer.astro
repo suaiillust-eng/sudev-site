@@ -23,7 +23,11 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
   </div>
-  <div class="container copy">© {year} {site.name}</div>
+  <div class="container copy">
+    © {year} {site.name}
+    {/* ストアの公式バッジを使うときの権利表記（Apple・Google の決まり） */}
+    <p class="credit">Apple、Appleのロゴ、App Storeは、米国および他の国々で登録されたApple Inc.の商標です。Google PlayおよびGoogle PlayロゴはGoogle LLCの商標です。</p>
+  </div>
 </footer>
 
 <style>
@@ -57,4 +61,5 @@ const year = new Date().getFullYear();
   a:hover { color: var(--text); }
 
   .copy { color: var(--text-dim); font-size: 12px; margin-top: 28px; }
+  .credit { margin: 6px 0 0; font-size: 11px; }
 </style>

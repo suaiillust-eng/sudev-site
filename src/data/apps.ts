@@ -46,6 +46,8 @@ export type App = {
   accent: string;
   /** App Store URL。未公開・未確定なら空文字 */
   appStoreUrl: string;
+  /** Google Play の URL。入れると、App Store と Google Play の公式バッジが並ぶ */
+  googlePlayUrl?: string;
   screenshots: Screenshot[];
   platforms: string[];
 };
@@ -89,19 +91,19 @@ export const apps: App[] = [
         body: 'フォルダ（記録先）を複数作って、記録を分けて残せます。',
       },
     ],
-    notice: 'Android テスター募集中',
     status: 'released',
     icon: '/apps/data-jong.png',
     accent: '#25C07A',
     appStoreUrl:
       'https://apps.apple.com/jp/app/%E9%BA%BB%E9%9B%80%E7%82%B9%E6%95%B0%E8%A8%98%E9%8C%B2-%E5%88%86%E6%9E%90-%E3%83%87%E3%83%BC%E3%82%BF%E9%9B%80/id6762990641',
+    googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.su.mahjongscore',
     screenshots: [
       { src: '/apps/data-jong/01.webp', alt: 'データ雀の画面1' },
       { src: '/apps/data-jong/02.webp', alt: 'データ雀の画面2' },
       { src: '/apps/data-jong/03.webp', alt: 'データ雀の画面3' },
       { src: '/apps/data-jong/04.webp', alt: 'データ雀の画面4' },
     ],
-    platforms: ['iOS'],
+    platforms: ['iOS', 'Android'],
   },
   {
     slug: 'my-meshi',
