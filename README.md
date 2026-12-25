@@ -203,6 +203,12 @@ export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
   キーを削除する（`req:*` は「ご要望」データなので消さないこと）。管制室側の
   `stats/hp` ドキュメントも合わせて更新が必要。
 
+## 広告のリンク先（端末で振り分けるページ）
+
+`public/go/data-jong/x-a/`・`x-b/` は、データ雀の X 広告（パターン A・B）のリンク先。iPhone は App Store、Android は Google Play へすぐ移し、
+パソコンなどでは両方のバッジを出す。どこからもリンクせず、検索にも出さない（noindex）。`IOS_URL` は仮の値なので、出稿の前に
+App Store Connect のキャンペーンリンクへ差し替える。下書きと数字の見方は `~/mahjong-score-expo/marketing/ads-prep/`。
+
 ## ご要望（要望フォーム）の受信
 
 HP の要望フォームと、アプリ内の要望フォーム（旅跡など）は、どちらも `sudev-site-analytics` の
