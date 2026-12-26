@@ -42,6 +42,8 @@ npm run assets   # OGP画像・favicon・ヘッダー用アバターを再生成
 
 ### 涼葉の部屋（/suzuha/）
 
+**2026-12-26 から、SULab のヘッダーとフッターのリンクを隠している**（所長）。`src/data/visibility.mjs` の `showSuzuha` を `true` にすると戻る。ページはそのまま開ける。
+
 SULab の AI キャラクター「涼葉」の部屋。サイト全体はダークテーマのまま、部屋の中だけ明るいテーマ
 （`src/styles/room.css`。色は涼葉の浴衣の水色・白・帯の紺）。枠は `src/layouts/Room.astro`。
 
