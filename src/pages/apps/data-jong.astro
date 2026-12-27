@@ -278,7 +278,8 @@ const others = apps.filter((a) => a.slug !== app.slug && !mahjong.includes(a));
     <div class="dj-wrap">
       <p class="dj-foot-name">データ雀</p>
       <nav aria-label="データ雀について">
-        <a href={POLICY}>プライバシーポリシー</a>
+        <a href={POLICY}>アプリのプライバシーポリシー</a>
+        <a href={withBase('/privacy/')}>サイトのプライバシーポリシー</a>
         <a href={`${POLICY}terms.html`}>利用規約</a>
         <a href={`${POLICY}data-jong-delete.html`}>データの削除</a>
         <a href={withBase('/contact/')}>お問い合わせ</a>
