@@ -15,7 +15,7 @@ npm run assets   # OGP画像・favicon・ヘッダー用アバターを再生成
 ### アプリを追加・編集する
 
 `src/data/apps.ts` の `apps` 配列だけを編集すれば、トップページのカードも詳細ページ
-（`/apps/<slug>`）も自動で増える（今の 12 本はそれぞれ専用の HP を持つ。下の「アプリの専用 HP」）。
+（`/apps/<slug>`）も自動で増える（今の 13 本はそれぞれ専用の HP を持つ。下の「アプリの専用 HP」）。
 
 ```ts
 {
@@ -36,15 +36,15 @@ npm run assets   # OGP画像・favicon・ヘッダー用アバターを再生成
 }
 ```
 
-- `status: 'released'` かつ Featured 以外 → トップの **All Apps** に表示
-- 現在は全12本が `status: 'released'`。開発中セクションはページから外してある
+- `status: 'released'` → トップの「アプリ」に表示（分け方は下の「トップページ」）
+- 現在は全13本が `status: 'released'`。開発中セクションはページから外してある
   （`status: 'development'` のアプリを足しても、今はどこにも表示されない）
 
 ### 涼葉の部屋（/suzuha/）
 
 **2026-12-26 から、SULab のヘッダーとフッターのリンクを隠している**（所長）。`src/data/visibility.mjs` の `showSuzuha` を `true` にすると戻る。ページはそのまま開ける。
 
-SULab の AI キャラクター「涼葉」の部屋。サイト全体はダークテーマのまま、部屋の中だけ明るいテーマ
+SULab の AI キャラクター「涼葉」の部屋。部屋の中は、サイト全体とは別の明るいテーマ
 （`src/styles/room.css`。色は涼葉の浴衣の水色・白・帯の紺）。枠は `src/layouts/Room.astro`。
 
 | ページ | 中身 |
@@ -125,18 +125,19 @@ frontmatter の `category` が `dev`（開発の話。既定）か `illustration
 ### 将来 Games を足すとき
 
 `kind: 'game'` を付けたアプリは `releasedApps()`（= `kind: 'app'` のみ）から外れるので、
-`apps.ts` に `releasedGames()` を足して Games セクションを作れば、All Apps を壊さずに
+`apps.ts` に `releasedGames()` を足して Games セクションを作れば、アプリの一覧を壊さずに
 分類を増やせる。今は全件 `kind` 未指定＝`'app'` 扱い。
 
-### Featured Apps を入れ替える
+### トップページ
 
-`src/data/apps.ts` 末尾の `featuredApps` の並びがそのまま表示順になる。
+設定は `src/data/home.ts` だけ。絵はアプリの専用 HP の入口の絵をそのまま使うので、向こうを直せばここも変わる。
 
-```ts
-export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
-```
-
-入れ替えたら `npm run assets` を実行すると OGP 画像のアイコンも追従する。
+- `scenes`: 入口（`components/Stage.astro`）で切り替わる場面の色と、何のアプリかの一言。並び順がアイコンの並び順。一言はアプリの一覧にも出る
+- `groups`: 使いみちごとの分け方。入れ忘れたアプリは「そのほか」に出る
+- 場面は 6.5 秒ごとに切り替わる。アイコンを押すか「止める」で止まり、動きを減らす設定の人には自動で切り替えない
+- トップは情報を増やしすぎない（2026-12-27 運営者）。絵は入口だけ、一覧はアイコン・名前・一言だけ。要望フォームは `/request/`
+- お知らせは `src/data/notices.ts` の先頭に足す。全部は `/news/`、トップにはアプリごとに新しい 1 件ずつ、5 件まで出る。アプリをストアに出したら、ここにも足す
+- 共有カード（`og.jpg`）に並べるアプリは `scripts/generate-assets.mjs` の `cardApps`。変えたら `npm run assets`
 
 ### App Store のリンクを設定する
 
@@ -160,7 +161,7 @@ export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
 - スクリーンショット: `public/apps/<slug>/01.webp`〜。現在の画像は各アプリの
   App Store 掲載スクリーンショット（最大4枚・幅600pxのWebP）を取り込んだもの。
   差し替えるときは同じパスに置き、`screenshots` の `{ src, alt }` を合わせる。
-  トップの Featured カードは先頭3枚、詳細ページのヒーローは1枚目、
+  詳細ページ（専用 HP がまだ無いアプリ）のヒーローは1枚目、
   Screenshots セクションは全枚数を表示する。未設定なら
   アイコンを使ったプレースホルダーになる。
 
@@ -169,24 +170,24 @@ export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
 `brand/avatar-master.png`（X アカウントと同じ正方形トリミング）がマスター。
 差し替えて `npm run assets` を実行すると、以下がまとめて再生成される。
 
-- `public/og.jpg` … OGP画像（右側に円形アイコン）
+- `public/og.jpg` … トップの共有カード（名前とアプリの入口の絵 6 枚）
 - `public/apple-touch-icon.png` / `public/favicon.png`
-- `public/brand/avatar.webp` … ヘッダーと X セクションで使う軽量版
+- `public/brand/avatar.webp` … ヘッダーと「SULab について」で使う軽量版
 
 マスターは `public/` の外に置いてあるので、重い元画像は公開されない。
 
 ## テーマ（ライト / ダーク）
 
-**ダークテーマを正式採用**。配色は `src/styles/theme-dark.css` と
+**2026-12-27 の改装からライトテーマ**（それまではダーク）。配色は `src/styles/theme-dark.css` と
 `src/styles/theme-light.css` にトークンとして分けてあり、切り替えは
 `src/styles/global.css` の先頭1行だけ。
 
 ```css
-@import './theme-dark.css';  /* ライトを試すなら './theme-light.css' */
+@import './theme-light.css';  /* 前の黒い見た目に戻すなら './theme-dark.css' */
 ```
 
-ライトに切り替える場合は `src/layouts/Base.astro` の `theme-color`（`#0a0b0e`）も
-`#ffffff` に変える。個別の色はコンポーネントに直接書かず、必ずテーマ側のトークン
+ダークに戻す場合は `src/layouts/Base.astro` の `theme-color`（`#fbfbfd`）も
+`#0a0b0e` に変える。個別の色はコンポーネントに直接書かず、必ずテーマ側のトークン
 （`--surface` / `--line` / `--text-muted` / `--tint-strong` など）を使うこと。
 アプリごとのアクセント（`--app-accent`）から派生する色も `--accent-text` などの
 トークン経由なので、テーマを変えても明るさが自動で合う。
@@ -286,6 +287,7 @@ HP の要望フォームと、アプリ内の要望フォーム（旅跡など�
 ```
 src/
   data/apps.ts      アプリ情報（ここだけ触れば増減できる）
+  data/home.ts      トップの場面の色と一言・使いみちの分け方
   data/site.ts      サイト名・X・問い合わせ先
   pages/index.astro トップページ
   pages/apps/<slug>.astro  アプリの専用 HP（骨組みは components/AppSite.astro）
@@ -295,6 +297,6 @@ src/
   content.config.ts        記事の frontmatter の形
   data/authors.ts          記事の書き手（涼葉）と全記事に出す一文
   pages/contact.astro, privacy.astro, 404.astro
-  components/       Header / Footer / FeaturedApp / AppCard / AppVisual / AppStoreButton
+  components/       Header / Footer / Stage（トップの入口）/ NoticeBoard / AppCard / AppStoreButton
 scripts/generate-assets.mjs  OGP・favicon 生成
 ```

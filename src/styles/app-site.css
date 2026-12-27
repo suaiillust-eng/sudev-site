@@ -1,6 +1,6 @@
 /* アプリ専用の HP（データ雀以外）。前半が共通の形、後半の .as-<slug> がアプリごとの色・書体・印 */
 html:has(body.as) { scroll-padding-top: 76px; color-scheme: light; }
-html:has(body.as-setting-tool), html:has(body.as-aillunote) { color-scheme: dark; }
+html:has(body.as-setting-tool), html:has(body.as-aillunote), html:has(body.as-tomoshibi) { color-scheme: dark; }
 body.as {
   --mincho: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
   --maru: 'Hiragino Maru Gothic ProN', 'M PLUS Rounded 1c', 'Kosugi Maru', 'Hiragino Sans', 'Yu Gothic', sans-serif;
@@ -176,6 +176,9 @@ body.as-combo-keisan { --hs: clamp(44px, 4.9vw, 74px); --page: #f3f6f2; --page2:
 /* 設定判別: 夜の台の光 */
 body.as-setting-tool { --hs: clamp(48px, 5.8vw, 86px); --page: #070b1a; --page2: #0c1228; --card: #121a36; --ink: #eef3ff; --sub: #a9b6da; --rule: #26335f; --main: #1f4fd0; --main2: #0c1f66; --main3: #3c7bff; --mark: #ffb020; --mark-fg: #1c1300; --hl: #ffcf5a; --bar: #060a18; --foot: #03050d; --scrim: 3 5 16; --sa: .6;
   --panel: radial-gradient(80% 80% at 50% 25%, #2b62e6, #0d1c52 75%); --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm-5 5v4h5.500L8.500 19H13l4.500-10V6z'/%3E%3C/svg%3E"); --r: 14px; }
+/* ともしびの森: 夜の森とランタン */
+body.as-tomoshibi { --hs: clamp(44px, 4.4vw, 68px); --page: #0d0c18; --page2: #14121f; --card: #1b1829; --ink: #f6efe2; --sub: #b9adc0; --rule: #352f47; --main: #8a5a1c; --main2: #3b2412; --main3: #c98a35; --mark: #ffb84d; --mark-fg: #241503; --hl: #ffc766; --bar: #0a0a16; --foot: #06060e; --scrim: 7 7 15; --sa: .6;
+  --panel: radial-gradient(80% 80% at 50% 25%, #9a6426, #241a2c 78%); --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1c1 5 7 8 7 14a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 2 2.500 3C11.500 8 11 5 12 1z'/%3E%3C/svg%3E"); --hfont: var(--mincho); --hw: 700; --r: 14px; }
 /* 卓見: 羅紗と墨 */
 body.as-takken { --page: #f7f4ea; --page2: #eae5d3; --card: #fffdf6; --ink: #1c2217; --sub: #596050; --rule: #d9d2ba; --main: #1f5c25; --main2: #0e3313; --main3: #35803a; --mark: #1c2217; --hl: #f3b63c; --bar: #133d18; --foot: #0b200d; --scrim: 14 44 16; --sa: .66;
   --panel: linear-gradient(#35803a, #1f5c25); --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 4c6 0 10 5 11.500 8C22 15 18 20 12 20S2 15 .5 12C2 9 6 4 12 4zm0 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z'/%3E%3C/svg%3E"); --hfont: var(--mincho); --hw: 700; --r: 10px; }
@@ -203,6 +206,6 @@ body.as-aillunote { --hs: clamp(44px, 4.9vw, 72px); --page: #0f0b17; --page2: #1
   .as-hero-img { position: static; display: block; height: 68vw; object-position: 88% 50%; }
   .as-hero::after { inset: auto 0 0; height: 68vw; background: linear-gradient(180deg, rgb(var(--scrim)) 0%, rgb(var(--scrim) / .5) 12%, rgb(var(--scrim) / 0) 30%); }
   .as-hero-copy { width: 100%; padding-block: 52px 20px; }
-  .as-hero h1 { font-size: 64px; } .as-setting-tool h1 br, .as-uchinokozukan h1 br { display: none; } .as-lead { font-size: 21px; }
+  .as-hero h1 { font-size: 64px; } .as-tomoshibi .as-hero h1 { font-size: 48px; } .as-setting-tool h1 br, .as-uchinokozukan h1 br { display: none; } .as-lead { font-size: 21px; }
   .as-setting-tool .as-bar nav a:first-child { display: none; }
 }

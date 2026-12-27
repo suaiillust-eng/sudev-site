@@ -1,147 +1,40 @@
 ---
-import { notices, statusLabel } from '../data/notices';
-import { apps } from '../data/apps';
+import type { Notice } from '../data/notices';
+import { appBySlug } from '../data/apps';
 import { withBase } from '../lib/url';
 
-const items = notices;
-
-function appOf(slug?: string) {
-  return slug ? apps.find((a) => a.slug === slug) : undefined;
+interface Props {
+  items: Notice[];
+  /** 説明の文も出す（/news/ 用） */
+  full?: boolean;
 }
-
-function badgeClass(status: (typeof notices)[number]['status']) {
-  if (status === 'progress') return 'badge badge-dev';
-  if (status === 'released') return 'badge badge-notice';
-  return 'badge';
-}
-
-function fmtDate(d: string) {
-  const [, m, day] = d.split('-');
-  return `${Number(m)}/${Number(day)}`;
-}
+const { items, full } = Astro.props;
+const fmtDate = (d: string) => d.split('-').map(Number).join('.');
 ---
 
-<aside class="notice-board" aria-label="お知らせ">
-  <p class="eyebrow">Notice</p>
-  <h2 class="notice-title">お知らせ</h2>
-  {items.length === 0 ? (
-    <p class="notice-empty">現在お知らせはありません。</p>
-  ) : (
-    <ul class="notice-list">
-      {items.map((n) => {
-        const app = appOf(n.appSlug);
-        return (
-          <li>
-            <div class="notice-head">
-              <span class={badgeClass(n.status)}>{statusLabel[n.status]}</span>
-              <time class="notice-date">{fmtDate(n.date)}</time>
-            </div>
-            <div class="notice-item-row">
-              {app && (
-                <img
-                  class="notice-icon"
-                  src={withBase(app.icon)}
-                  alt=""
-                  width="32"
-                  height="32"
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              <div>
-                <p class="notice-item-title">{n.title}</p>
-                {n.body && <p class="notice-body">{n.body}</p>}
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  )}
-</aside>
+<ul class="notices">
+  {items.map((n) => {
+    const app = n.appSlug ? appBySlug(n.appSlug) : undefined;
+    return (
+      <li>
+        <time datetime={n.date}>{fmtDate(n.date)}</time>
+        <div>
+          {app ? <a href={withBase(`/apps/${app.slug}/`)}>{n.title}</a> : <span>{n.title}</span>}
+          {full && n.body && <p>{n.body}</p>}
+        </div>
+      </li>
+    );
+  })}
+</ul>
 
 <style>
-  .notice-board {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    padding: clamp(20px, 3vw, 26px);
-  }
-
-  .notice-title {
-    font-size: 18px;
-    font-weight: 800;
-    margin: 0 0 16px;
-  }
-
-  .notice-list {
-    list-style: none;
-    margin: 0;
-    padding: 0 4px 0 0;
-    display: grid;
-    gap: 16px;
-    max-height: 360px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-  }
-
-  .notice-list::-webkit-scrollbar { width: 6px; }
-  .notice-list::-webkit-scrollbar-thumb {
-    background: var(--line-strong);
-    border-radius: 999px;
-  }
-  .notice-list::-webkit-scrollbar-track { background: transparent; }
-
-  .notice-list li + li {
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-  }
-
-  .notice-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .notice-date {
-    font-size: 12px;
-    color: var(--text-dim);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .notice-item-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .notice-icon {
-    flex: none;
-    border-radius: 23%;
-    background: var(--icon-bg);
-    box-shadow: var(--shadow-icon);
-  }
-
-  .notice-item-title {
-    margin: 0;
-    font-size: 14.5px;
-    font-weight: 700;
-  }
-
-  .notice-body {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-
-  .notice-empty {
-    margin: 0;
-    font-size: 14px;
-    color: var(--text-muted);
-  }
+  .notices { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 110px 1fr; gap: 4px 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+  li:first-child { padding-top: 0; }
+  time { font-size: 14px; line-height: 1.9; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  a, span { font-weight: 600; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  p { margin: 3px 0 0; font-size: 14.5px; color: var(--text-muted); }
+  @media (max-width: 640px) { li { grid-template-columns: 1fr; padding: 14px 0; } }
 </style>

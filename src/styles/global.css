@@ -1,10 +1,10 @@
-/* テーマの切り替えはこの1行。ライトを試すなら './theme-light.css' */
-@import './theme-dark.css';
+/* テーマの切り替えはこの1行。前の黒い見た目に戻すなら './theme-dark.css' */
+@import './theme-light.css';
 
 :root {
   --radius: 18px;
   --radius-lg: 26px;
-  --max: 1080px;
+  --max: 1240px;
   --pad: clamp(18px, 5vw, 32px);
 }
 

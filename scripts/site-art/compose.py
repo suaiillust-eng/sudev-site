@@ -1,6 +1,8 @@
 # 写真とアプリの画面から、入口の絵を組み立てる: python3 compose.py <画面の置き場>
+# 一部だけ作り直すとき: python3 compose.py <画面の置き場> <slug> ...
 # できた絵は work/<slug>-wide.png・-tall.png（このあと assets.py）。写真の出どころは photos/README.md
 import os, sys
+ONLY = sys.argv[2:]
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); W = H + '/work/'; SC = sys.argv[1].rstrip('/') + '/'; os.makedirs(W, exist_ok=True)
 L = Image.LANCZOS
@@ -40,8 +42,8 @@ def back(size, cx, cy, r, inner='#fffaf2', outer='#fbead3'):
     g = Image.radial_gradient('L').point(lambda v: min(255, round(v * 1.42))).resize((r * 2, r * 2), Image.BICUBIC); m = Image.new('L', size, 255); m.paste(g, (cx - r, cy - r))
     return Image.composite(Image.new('RGB', size, outer), Image.new('RGB', size, inner), m)
 
-bowl = cutout()
-for kind, size, (bw, bx, by), ph, bg in (('wide', (2400, 1350), (1130, 930, 235), (1945, 300, 360), (1500, 560, 1500)), ('tall', (1170, 2000), (930, 70, 190), (750, 640, 300), (585, 620, 1300))):
+bowl = cutout() if not ONLY or 'my-meshi' in ONLY else None
+for kind, size, (bw, bx, by), ph, bg in () if not bowl else (('wide', (2400, 1350), (1130, 930, 235), (1945, 300, 360), (1500, 560, 1500)), ('tall', (1170, 2000), (930, 70, 190), (750, 640, 300), (585, 620, 1300))):
     c = back(size, *bg); b = bowl.resize((bw, round(bowl.height * bw / bowl.width)), L); a = b.getchannel('A')
     shade(c, a, (bx + round(bw * .015), by + round(bw * .055)), bw * .035, .34); shade(c, a, (bx, by + round(bw * .012)), bw * .008, .38, (84, 48, 24))
     c.paste(b, (bx, by), b); phone(c, 'my-meshi-01', *ph, (122, 78, 44), .42); c.save(W + 'my-meshi-' + kind + '.png')
@@ -70,8 +72,10 @@ P = {
 G = {
     'lexlinka': ('#3a4aa8', '#0a0f32', ('lexlinka-04', 'lexlinka-01', 'lexlinka-03')),
     'setting-tool': ('#1f4bbd', '#03050f', ('setting-tool-03', 'setting-tool-02', 'setting-tool-01')),
+    'tomoshibi': ('#8a5722', '#07070f', ('tomoshibi-02', 'tomoshibi-01', 'tomoshibi-03')),
     'cost-timeline': ('#ffffff', '#cdd4f6', ('cost-timeline-01', 'cost-timeline-02', 'cost-timeline-03')),
 }
+if ONLY: P, G = ({s: d for s, d in x.items() if s in ONLY} for x in (P, G))
 for kind, size in (('wide', (2400, 1350)), ('tall', (1170, 2000))):
     k = kind == 'wide'
     for s, d in P.items():

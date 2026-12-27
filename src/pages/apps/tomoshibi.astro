@@ -1,0 +1,107 @@
+---
+// ともしびの森 の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-tomoshibi
+import AppSite from '../../components/AppSite.astro';
+import { withBase } from '../../lib/url';
+// public/apps/tomoshibi/site/bosses.webp（6×6）と同じ並び。1 行が 1 つの地方
+const regions = ['静かな森', '霧の沼', '古い廃坑', '雪の峠', '朽ちた城下町', '星のない荒野'];
+const bosses = ['大いなる影狼', '夜の女王蛾', '苔むした巨人', '夜梟の主', '茨の大猪', '鬼火の母', '朽ちた騎士王', '沼の主・影鯰', '沼の魔女', '大蛭', '霧の大蛇', '溺れた騎士', '影の坑夫長', '岩喰い大百足', '水晶の巨像', '蝙蝠王', '熔岩の大蛞蝓', '深掘りの大土竜', '凍てつく大鹿', '吹雪の魔女', '氷の巨人', '雪狼の王', '霜の飛竜', '雪女の影', '影の近衛兵団', '玉座の亡霊', '時計塔の番人', '疫病の大鼠', '堕ちた司教', '影の人形師', '夜を喰らう者', '星喰いの大蛇', '砂の大蚯蚓', '星なき騎士', '虚ろの瞳', '蝕の獣'];
+---
+
+<AppSite
+  slug="tomoshibi"
+  title="ともしびの森｜ランタンで夜を越えるローグライト"
+  description="夜の森で、ランタンの灯りだけをたよりに夜明けまで生き延びる、片手で遊べる縦画面のローグライト・アクション。広告は見たいときだけ。iPhone 対応。"
+  themeColor="#0a0a16"
+  stamp="ランタンのローグライト"
+  lead={['闇の森を、', '灯りひとつで。']}
+  heroAlt="ともしびの森の画面。ボスとの戦い、出撃、村の3枚"
+  ios="17.0"
+  devices="iPhone"
+  featuresTitle="夜明けまで、生き延びる"
+  featuresLead="攻撃はランタンにまかせて、指でなぞって動くだけ。片手で遊べます。"
+  chapters={[
+    { label: '夜のはじまり　動く', title: ['灯りの中だけが、', '見える世界。'], body: '指でなぞると、灯守りが動きます。攻撃は、持っているランタンが自動で放ちます。オートに切り替えて、見守ることもできます。', shots: [{ src: 's6.webp', alt: '暗い森で、灯りの中の敵と戦う画面' }] },
+    { label: '夜のあいだ　選ぶ', title: ['光を集めて、', '灯りを育てる。'], body: 'レベルが上がるたびに、強化を1つ選びます。ランタンは12種類、スキルは120。3本まで持っていけるので、組み合わせで戦い方が変わります。', shots: [{ src: 's4.webp', alt: '3つの強化から1つを選ぶ画面' }, { src: 's5.webp', alt: 'ランタンと装備の画面' }] },
+    { label: '夜の果て　挑む', title: ['影の主を討てば、', '夜が明ける。'], body: '6つの地方に、60のエリアと36体のボス。倒すと森に灯りがともり、次のエリアへ進めます。', shots: [{ src: 's2.webp', alt: '次に挑むボスと、戦闘開始のボタンがある出撃の画面' }, { src: 's1.webp', alt: 'ボスの雪女の影と戦う画面' }] },
+    { label: '朝が来たら　帰る', title: ['村は、休んでいても', '育っていく。'], body: '持ち帰った素材で建物を育てます。アプリを閉じているあいだも素材がたまり、少しずつ強くなれます。', shots: [{ src: 's3.webp', alt: '広場のかがり火を囲む村の画面' }] },
+  ]}
+  more={[
+    { title: '広告は、見たいときだけ', body: '報酬を受け取りたいときに、自分で選んで見ます。勝手に流れる広告も、バナーもありません。' },
+    { title: '精霊とお守り', body: '精霊18体、お守り30種、灯守り6人。集めて、強化して、連れていけます。' },
+    { title: 'もっと戦いたい人に', body: '試練の塔、悪夢の夜、無限の夜、週替わりの強敵が待っています。' },
+    { title: '登録はいりません', body: 'アカウントを作らずに、すぐに始められます。セーブデータは端末の中に保存します。' },
+  ]}
+  tryLabel="闇を照らす"
+  steps={[
+    { title: '出撃する', body: '挑むエリアを選んで、戦闘開始を押します。' },
+    { title: 'なぞって逃げる、集める', body: '敵をよけながら光を集め、強化を選びます。' },
+    { title: 'ボスを倒す', body: '夜の終わりに現れるボスを倒せば、エリアに灯りがともります。' },
+  ]}
+  plan={{ title: '基本は、無料で', lead: '毎日遊ぶ人には、月の灯パスがあります。',
+    free: ['60のエリアと、すべてのモード', '広告は見たいときだけ'], paidName: '月の灯パス',
+    paid: ['毎日、広告チケット20枚（広告を見ずに報酬を受け取れます）', '毎日、星のかけら300'],
+    note: '月の灯パスは自動更新のサブスクリプションで、料金はアプリの中に出ます。' }}
+  faq={[
+    { q: '広告は必ず見る必要がありますか？', a: 'いいえ。広告はすべて、報酬を受け取りたいときにだけ見るものです。見なくても進められます。' },
+    { q: 'アクションが苦手でも遊べますか？', a: '移動もまかせられるオートがあります。難しさも、エリアごとにイージー・ノーマル・ハードから選べます。' },
+    { q: '祈りの排出率は見られますか？', a: 'アプリの「祈り」の画面に、レア度ごとの排出率を出しています。' },
+    { q: '機種変更でデータは引き継げますか？', a: '今は端末の中だけに保存しているので、引き継げません。今後のアップデートで対応する予定です。' },
+    { q: 'iPad や Android でも遊べますか？', a: '今は iPhone だけに対応しています。' },
+  ]}
+  closing="今夜、灯りを持って森へ。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/tomoshibi-support/privacy.html' },
+    { label: 'サポート', href: 'https://suaiillust-eng.github.io/tomoshibi-support/support.html' },
+  ]}
+  relatedTitle="遊ぶ人のための、SULab のアプリ"
+  related={['bodolink', 'data-jong', 'setting-tool']}
+  credit="画面は開発中に撮ったものを含みます。"
+>
+  <div class="as-head">
+    <h2>闇の中に、36体のボスがいる</h2>
+    <p>なぞるか、押したところに灯りがともります。</p>
+  </div>
+  <div class="dark" style={`--sheet: url(${withBase('/apps/tomoshibi/site/bosses.webp')})`}>
+    <div class="field" aria-hidden="true">
+      {bosses.map((b, i) => <i data-name={b} data-region={regions[Math.floor(i / 6)]} style={`--x: ${i % 6}; --y: ${Math.floor(i / 6)}`}></i>)}
+    </div>
+    <div class="say"><p aria-live="polite"><b></b><span></span></p><button type="button">次のボスを照らす</button></div>
+  </div>
+
+  <style>
+    .dark { max-width: 960px; margin-inline: auto; }
+    .field { --lx: 50%; --ly: 50%; position: relative; display: grid; grid-template-columns: repeat(9, 1fr); padding: clamp(12px, 2.5vw, 28px); border-radius: 20px; background: #1d1626; overflow: hidden; cursor: none; touch-action: pan-y; }
+    .field::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--lx) var(--ly), rgba(255, 190, 90, .34) 0, rgba(255, 160, 60, .16) 70px, rgba(5, 5, 12, .8) 150px, #05050c 215px); }
+    .field i { aspect-ratio: 1; margin: 7%; background: var(--sheet) calc(var(--x) * 20%) calc(var(--y) * 20%) / 600% 600%; image-rendering: pixelated; filter: brightness(1.5); }
+    .say { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+    .say p { margin: 0; }
+    .say b { display: block; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.4; color: var(--hl); }
+    .say span { font-size: 14px; color: var(--on-sub); }
+    .say button { flex: none; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--hl); color: #241503; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    @media (max-width: 760px) {
+      .field { grid-template-columns: repeat(6, 1fr); }
+      .field::after { background: radial-gradient(circle at var(--lx) var(--ly), rgba(255, 190, 90, .34) 0, rgba(255, 160, 60, .16) 44px, rgba(5, 5, 12, .8) 92px, #05050c 135px); }
+      .say button { padding: 0 16px; font-size: 14px; }
+    }
+  </style>
+  <script>
+    const field = document.querySelector<HTMLElement>('.field')!;
+    const cells = [...field.querySelectorAll<HTMLElement>('i')];
+    const [name, region] = document.querySelectorAll<HTMLElement>('.say b, .say span');
+    const light = (x: number, y: number) => {
+      field.style.setProperty('--lx', `${x}px`);
+      field.style.setProperty('--ly', `${y}px`);
+      const far = (c: HTMLElement) => Math.hypot(c.offsetLeft + c.offsetWidth / 2 - x, c.offsetTop + c.offsetHeight / 2 - y);
+      const near = cells.reduce((a, b) => (far(b) < far(a) ? b : a));
+      if (name.textContent === near.dataset.name) return;
+      name.textContent = near.dataset.name!;
+      region.textContent = `${near.dataset.region}のボス`;
+    };
+    const at = (i: number) => light(cells[i].offsetLeft + cells[i].offsetWidth / 2, cells[i].offsetTop + cells[i].offsetHeight / 2);
+    const follow = (e: PointerEvent) => { const b = field.getBoundingClientRect(); light(e.clientX - b.left, e.clientY - b.top); };
+    field.addEventListener('pointermove', follow);
+    field.addEventListener('pointerdown', follow);
+    document.querySelector('.say button')!.addEventListener('click', () => at((cells.findIndex((c) => c.dataset.name === name.textContent) + 7) % cells.length));
+    at(23);
+  </script>
+</AppSite>

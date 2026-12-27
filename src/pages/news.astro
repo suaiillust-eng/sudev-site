@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import NoticeBoard from '../components/NoticeBoard.astro';
+import { notices } from '../data/notices';
+---
+
+<Base title="お知らせ" description="SULab のアプリの公開と更新のお知らせ。" path="/news">
+  <section class="section">
+    <div class="container narrow">
+      <h1 class="section-title">お知らせ</h1>
+      <NoticeBoard items={notices} full />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  h1 { margin-bottom: 40px; }
+</style>

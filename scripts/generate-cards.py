@@ -63,8 +63,8 @@ def app_card(slug, name, tagline, icon, accent, shot):
     c.convert('RGB').save('%s/apps/%s/card.jpg' % (P, slug), quality=88, optimize=True)
 
 LIGHT = {'my-meshi': ((255, 247, 235), (90, 52, 30)), 'bodolink': ((242, 234, 218), (34, 43, 74)), 'cost-timeline': ((205, 212, 246), (31, 38, 80))}
-SHADE = {'tabiato': (12, 44, 74), 'uchinokozukan': (22, 14, 7), 'lexlinka': (10, 15, 50), 'combo-keisan': (5, 28, 19), 'setting-tool': (3, 5, 16), 'takken': (12, 40, 14), 'mahjong-league': (80, 14, 16), 'aillunote': (4, 4, 7)}
-LINES = {'setting-tool': ['設定判別', 'ツール'], 'uchinokozukan': ['うちの子', '図鑑'], 'cost-timeline': ['Cost', 'Timeline']}
+SHADE = {'tabiato': (12, 44, 74), 'uchinokozukan': (22, 14, 7), 'lexlinka': (10, 15, 50), 'combo-keisan': (5, 28, 19), 'setting-tool': (3, 5, 16), 'takken': (12, 40, 14), 'mahjong-league': (80, 14, 16), 'aillunote': (4, 4, 7), 'tomoshibi': (7, 7, 15)}
+LINES = {'setting-tool': ['設定判別', 'ツール'], 'uchinokozukan': ['うちの子', '図鑑'], 'cost-timeline': ['Cost', 'Timeline'], 'tomoshibi': ['ともしび', 'の森']}
 
 def hero_card(slug, name, tagline, icon):
     """専用の HP の入口の絵を使ったカード"""
@@ -82,7 +82,7 @@ def hero_card(slug, name, tagline, icon):
     im.convert('RGB').save('%s/apps/%s/card.jpg' % (P, slug), quality=88, optimize=True)
 
 if len(sys.argv) > 1: data_jong(sys.argv[1].rstrip('/'))
-src = open(R + '/src/data/apps.ts', encoding='utf8').read(); src = src[src.index('export const apps: App[]'):src.index('/** トップページで大きく紹介')]
+src = open(R + '/src/data/apps.ts', encoding='utf8').read(); src = src[src.index('export const apps: App[]'):src.index('export const appBySlug')]
 for b in re.split(r"\n  \{\n", src)[1:]:
     g = lambda k: (re.search(r"^    %s:\s*'([^']*)'" % k, b, re.M) or [None, ''])[1]
     shot = re.search(r"screenshots: \[\s*\{ src: '([^']+)'", b)

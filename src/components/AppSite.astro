@@ -1,6 +1,6 @@
 ---
 /**
- * アプリ専用の HP の骨組み（データ雀以外の 11 本）。中身は pages/apps/<slug>.astro、色は styles/app-site.css の .as-<slug>。
+ * アプリ専用の HP の骨組み（データ雀以外）。中身は pages/apps/<slug>.astro、色は styles/app-site.css の .as-<slug>。
  * 絵と画面は public/apps/<slug>/site/（作り方は scripts/site-art/）。
  * 「触って試せる」所は slot に入れる（できることの次に出る）。
  */
@@ -24,6 +24,8 @@ interface Props {
   heroAlt: string;
   /** 必要な iOS（ストアの表示どおり） */
   ios: string;
+  /** 対応する端末（書かなければ iPhone・iPad） */
+  devices?: string;
   featuresTitle: string;
   featuresLead: string;
   chapters: { label: string; title: string[]; body: string; shots: Shot[]; cut?: boolean; /** 横画面のアプリ: 画面を横向きのスマホで見せる。後ろに敷く絵の名前 */ land?: string }[];
@@ -42,7 +44,7 @@ interface Props {
 const p = Astro.props;
 const app = appBySlug(p.slug)!;
 const img = (name: string) => withBase(`/apps/${p.slug}/site/${name}`);
-const small = `iPhone・iPad 対応（iOS ${p.ios} 以降）／基本無料`;
+const small = `${p.devices ?? 'iPhone・iPad'} 対応（iOS ${p.ios} 以降）／基本無料`;
 const related = p.related.map(appBySlug).filter((a): a is App => Boolean(a));
 const others = apps.filter((a) => a.slug !== p.slug && !related.includes(a));
 const thumb = (a: App) => (a.slug === 'data-jong' ? '/apps/data-jong/site/hero.webp' : `/apps/${a.slug}/site/hero-s.webp`);

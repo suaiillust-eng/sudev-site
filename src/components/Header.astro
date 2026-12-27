@@ -5,10 +5,10 @@ import { showSuzuha } from '../data/visibility.mjs';
 
 const home = withBase('/');
 const links = [
-  { label: 'Apps', href: `${home}#featured` },
+  { label: 'アプリ', href: `${home}#apps` },
   ...(showSuzuha ? [{ label: '涼葉の部屋', href: withBase('/suzuha') }] : []),
-  { label: '要望', href: withBase('/request') },
-  { label: 'About', href: `${home}#about` },
+  { label: '要望', href: withBase('/request/') },
+  { label: 'SULab について', href: `${home}#about` },
 ];
 ---
 
@@ -97,6 +97,6 @@ const links = [
   nav a:hover { color: var(--text); }
 
   @media (max-width: 420px) {
-    nav a { font-size: 12.5px; }
+    nav a { font-size: 12px; } nav ul { gap: 12px; }
   }
 </style>

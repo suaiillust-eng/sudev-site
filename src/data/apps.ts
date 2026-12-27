@@ -1,6 +1,6 @@
 /**
  * アプリ情報はこのファイルだけを編集すれば増減できる。
- * - Featured Apps を入れ替えるときは下の featuredApps を書き換える
+ * - トップページの場面の色・一言と、使いみちの分け方は data/home.ts
  * - App Store URL が決まったら appStoreUrl に入れる（空ならボタンは表示されない）
  * - スクリーンショットは public/apps/<slug>/ に置き、screenshots に追記する
  *
@@ -104,6 +104,28 @@ export const apps: App[] = [
       { src: '/apps/data-jong/04.webp', alt: 'データ雀の画面4' },
     ],
     platforms: ['iOS', 'Android'],
+  },
+  {
+    slug: 'tomoshibi',
+    name: 'ともしびの森',
+    tagline: 'ランタンで夜を越えるローグライト',
+    summary:
+      '夜の森で、ランタンの灯りだけをたよりに夜明けまで生き延びる、片手で遊べる縦画面のローグライト・アクション。12種類のランタンと120のスキルを組み合わせて、36体のボスに挑みます。',
+    description:
+      '夜の森で、ランタンの灯りだけをたよりに影の魔物から生き延びる、縦画面のローグライト・アクションです。指でなぞって動くだけで、攻撃はランタンが自動で放ちます。光を集めて強化を選び、夜の終わりに現れるボスに挑みます。広告は、見たいときだけ見るリワード広告です。',
+    features: [
+      { title: 'なぞって動くだけ', body: '攻撃はランタンが自動で放ちます。オートで見守ることもできます。' },
+      { title: '組み合わせで変わる戦い方', body: '12種類のランタンと120のスキル。3本まで持って出撃します。' },
+      { title: '6つの地方と36体のボス', body: '60のエリアに、灯りをともしていきます。' },
+      { title: '広告は見たいときだけ', body: 'バナーや、勝手に流れる広告はありません。' },
+    ],
+    status: 'released',
+    icon: '/apps/tomoshibi.png',
+    accent: '#FFB84D',
+    appStoreUrl:
+      'https://apps.apple.com/jp/app/%E3%81%A8%E3%82%82%E3%81%97%E3%81%B3%E3%81%AE%E6%A3%AE/id6820808595',
+    screenshots: [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/apps/tomoshibi/0${n}.webp`, alt: `ともしびの森の画面${n}` })),
+    platforms: ['iOS'],
   },
   {
     slug: 'my-meshi',
@@ -556,18 +578,8 @@ export const apps: App[] = [
   },
 ];
 
-/** トップページで大きく紹介するアプリ。並び順がそのまま表示順になる。 */
-export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
-
 export const appBySlug = (slug: string) => apps.find((a) => a.slug === slug);
-
-export const featured = () =>
-  featuredApps.map((slug) => appBySlug(slug)).filter((a): a is App => Boolean(a));
 
 /** 公開済みアプリ（kind: 'app'）。将来 'game' を足したら Games 側で分ければよい */
 export const releasedApps = () =>
   apps.filter((a) => a.status === 'released' && (a.kind ?? 'app') === 'app');
-
-/** Featured 以外の公開済みアプリ */
-export const otherReleased = () =>
-  releasedApps().filter((a) => !featuredApps.includes(a.slug));

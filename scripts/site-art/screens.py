@@ -15,5 +15,7 @@ for f in sorted(glob.glob(P + 'uchinokozukan/0*.webp')):
     xs = [x for x in range(W) if sum(nz(im.getpixel((x, y))) for y in range(420, 1150, 7)) > 25]
     c = [y for y in range(270, h) if sum(nz(im.getpixel((x, y))) for x in range(min(xs) + 3, max(xs) - 3, 9)) > 10]
     im.crop((min(xs) + 1, min(c) + 1, max(xs), max(c))).save(O + 'uchinokozukan-' + os.path.basename(f)[:2] + '.png')
-for f in sorted(glob.glob(P + 'aillunote/0*.webp')): Image.open(f).convert('RGB').save(O + 'aillunote-' + os.path.basename(f)[:2] + '.png')
+# 画面そのままの画像
+for a in ('aillunote', 'tomoshibi'):
+    for f in sorted(glob.glob(P + a + '/0*.webp')): Image.open(f).convert('RGB').save(O + a + '-' + os.path.basename(f)[:2] + '.png')
 for f in glob.glob(H + '/cats/*.png'): shutil.copy(f, O)

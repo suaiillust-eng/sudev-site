@@ -14,7 +14,7 @@ interface Props {
   path?: string;
   /**
    * 涼葉の部屋（/suzuha/）のページ。サイトのヘッダーとフッターを出さず、部屋の明るいテーマにする
-   * （部屋の見た目は layouts/Room.astro。サイト全体はダークテーマのまま）。
+   * （部屋の見た目は layouts/Room.astro）。
    */
   room?: boolean;
   /**
@@ -46,7 +46,7 @@ const ogUrl = new URL(withBase(ogImage), Astro.site ?? site.url).toString();
       rel="apple-touch-icon"
       href={withBase(solo?.icon ?? (room ? '/suzuha/apple-touch-icon.png' : '/apple-touch-icon.png'))}
     />
-    <meta name="theme-color" content={solo?.themeColor ?? (room ? '#f8fbfc' : '#0a0b0e')} />
+    <meta name="theme-color" content={solo?.themeColor ?? (room ? '#f8fbfc' : '#fbfbfd')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={solo?.siteName ?? site.name} />

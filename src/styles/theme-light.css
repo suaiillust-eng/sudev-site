@@ -1,4 +1,4 @@
-/* ライトテーマ。ダークに戻すときは global.css の @import を theme-dark.css に変える */
+/* ライトテーマ（2026-12-27 から使用）。ダークに戻すときは global.css の @import を theme-dark.css に変える */
 :root {
   color-scheme: light;
 
@@ -14,7 +14,7 @@
 
   --text: #151a21;
   --text-muted: #525a67;
-  --text-dim: #858d9a;
+  --text-dim: #6a7280;
 
   --accent: #2f63f0;
   --accent-2: #12a565;
