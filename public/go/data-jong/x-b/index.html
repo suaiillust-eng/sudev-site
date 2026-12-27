@@ -19,8 +19,18 @@
 <meta name="twitter:description" content="豊富なデータが取れる。点棒不要・点数表示機能付き。実際に卓を囲む麻雀のためのアプリです。iPhone・Android 対応。">
 <meta name="twitter:image" content="https://suaiillust-eng.github.io/sudev-site/apps/data-jong/site/card.png">
 <link rel="icon" href="../../../apps/data-jong.png">
+<link rel="preconnect" href="https://t.co">
+<link rel="preconnect" href="https://analytics.twitter.com">
+<!-- X conversion tracking base code -->
 <script>
-  // X 広告 パターン B の行き先。開いた端末を見て、ストアへすぐ移す。
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rogu4');
+</script>
+<!-- End X conversion tracking base code -->
+<script>
+  // X 広告 パターン B の行き先。開いた端末を見て、X へページ表示を知らせてからストアへ移す（最長 0.9 秒）。
   // IOS_URL は App Store Connect で作ったキャンペーンリンク（x_ad_b・2026-12-25）。
   var IOS_URL = 'https://apps.apple.com/app/apple-store/id6762990641?pt=128779877&ct=x_ad_b&mt=8';
   var ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.su.mahjongscore&utm_source=x&utm_medium=paid&utm_campaign=x_ad_b&referrer=utm_source%3Dx%26utm_medium%3Dpaid%26utm_campaign%3Dx_ad_b';
@@ -64,9 +74,27 @@
   document.getElementById('android').href = ANDROID_URL;
   // ページを読み終えてから移す（途中で移すと、移れなかったときに下の案内が出ない）
   if (to) {
-    location.replace(to);
-    // 移れなかったときや、ストアから戻ってきたときのために、少し待ってから案内を出す
-    setTimeout(function () { document.documentElement.className = ''; }, 1500);
+    var moved = false;
+    var go = function () {
+      if (moved) return;
+      moved = true;
+      location.replace(to);
+      // 移れなかったときや、ストアから戻ってきたときのために、少し待ってから案内を出す
+      setTimeout(function () { document.documentElement.className = ''; }, 1500);
+    };
+    // X のピクセルは 2 か所（t.co と analytics.twitter.com）へ知らせる。両方の送信が終わったらすぐ移す
+    var sent = {};
+    try {
+      new PerformanceObserver(function (list) {
+        list.getEntries().forEach(function (e) {
+          var m = /^https:\/\/(t\.co|analytics\.(?:twitter|x)\.com)\/.*\/adsct/.exec(e.name);
+          if (m) sent[m[1]] = true;
+        });
+        if (Object.keys(sent).length >= 2) go();
+      }).observe({ type: 'resource', buffered: true });
+    } catch (e) {}
+    // 通信が遅いときや、計測を止めている端末でも、ここで必ず移す
+    setTimeout(go, 900);
   }
 </script>
 </body>
