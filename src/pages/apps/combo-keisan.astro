@@ -1,0 +1,124 @@
+---
+// combo-keisan の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-combo-keisan
+import AppSite from '../../components/AppSite.astro';
+import { withBase } from '../../lib/url';
+const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const kinds = ['両面', 'カンチャン', 'ペンチャン', 'シャボ', '単騎'];
+---
+
+<AppSite
+  slug="combo-keisan"
+  title="コンボ計算｜コンボ理論で放銃率を計算する麻雀アプリ"
+  description="手牌と河を入れると、見えていない牌の組み合わせ（コンボ数）から、牌ごとの放銃率の目安を計算。押し引きの検討に。iPhone・iPad 対応。"
+  themeColor="#0b2e20"
+  stamp="麻雀の検討アプリ"
+  lead={['その牌は、', '何通りに当たるか。', '危なさを、数字で見る。']}
+  heroAlt="麻雀牌の列の後ろに危険度を表す柱が立ち、横のスマホに牌ごとの放銃率が表示されている"
+  ios="18.0"
+  featuresTitle="コンボ計算で、できること"
+  featuresLead="相手の待ちになりうる組み合わせを、残っている牌から全部数えます。"
+  chapters={[
+    { label: '一巡目　入れる', title: ['手牌と河を、', 'そのまま入力。'], body: '自分の手牌と、4人の河。ドラ表示牌や鳴きなど、ほかに見えている牌も入れられます。気になった局面を、そのまま再現できます。', shots: [{ src: 's2.webp', alt: '手牌と河を牌で入力する画面' }] },
+    { label: '二巡目　くらべる', title: ['34種の危なさが、', 'ひと目で並ぶ。'], body: '牌ごとの放銃率を、色と数字で表示します。全体で見るほかに、下家・対面・上家をひとりずつ。相手を選ぶと、その人の河から振り聴になる形は自動で外れます。', shots: [{ src: 's1.webp', alt: '34種の牌に放銃率が付いた画面' }] },
+    { label: '三巡目　たしかめる', title: ['なぜ危ないのかも、', '内訳で分かる。'], body: '牌を押すと、両面・カンチャン・ペンチャン・シャボ・単騎がそれぞれ何通りあるかが出ます。「無筋だから」の先を考えられます。', shots: [{ src: 's4.webp', alt: '八索のコンボ数と待ち種別ごとの内訳を表示した画面' }] },
+  ]}
+  more={[
+    { title: '待ちの重みを変えられる', body: '5種類の待ちに、0〜100%の重みを付けられます。「単騎は少なめに見る」といった自分の読みを入れられます。' },
+    { title: '三人麻雀にも', body: '三麻モードにすると、二萬から八萬を抜いて計算します。' },
+    { title: '安全な牌は長押し', body: '安全だと読んだ牌に印を付けると、その分ほかの牌の割合が変わります。' },
+    { title: '機能の制限なし', body: '計算も重み付けも、すべて無料で使えます。' },
+  ]}
+  tryLabel="コンボを数えてみる"
+  steps={[
+    { title: '見えている牌を入れる', body: '手牌、河、鳴きやドラ表示牌を入力します。' },
+    { title: '相手を選ぶ', body: '全体か、下家・対面・上家のひとりを選びます。' },
+    { title: '切る牌をくらべる', body: '候補の牌の数字と、待ちの内訳を見くらべます。' },
+  ]}
+  faq={[
+    { q: 'コンボ数とは何ですか？', a: '相手の待ちになりうる牌の組み合わせが、残りの牌で何通り作れるかを数えたものです。組み合わせが多いほど、当たる可能性が高い牌とみなします。' },
+    { q: '放銃率は、実際に当たる確率ですか？', a: '目安です。その牌のコンボ数が、全34種の合計のうちどれだけを占めるかを出しています。相手が聴牌しているか、どんな手を狙っているかまでは計算に入りません。' },
+    { q: 'お金はかかりますか？', a: '無料で、すべての機能を使えます。広告を消したい人向けに、買い切りの「広告を非表示」があります。' },
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。入力した内容は端末の中に保存されます。' },
+    { q: '対局しながら使えますか？', a: '打ち終わったあとの検討や、練習に使うアプリです。対局サービスや大会、お店の決まりを守って使ってください。' },
+  ]}
+  closing="あの一打を、数えてみよう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/privacy-policy/combo-keisan-privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/privacy-policy/combo-keisan-terms.html' },
+  ]}
+  relatedTitle="SULab の麻雀アプリ"
+  related={['data-jong', 'takken', 'mahjong-league']}
+  credit="画面の局面は見本です。"
+>
+<div class="as-head">
+    <h2>見えた牌を増やすと、危なさが動く</h2>
+    <p>筒子を押すと、見えている枚数が1枚ずつ増えます。柱は、その牌で待つ組み合わせの数です。</p>
+  </div>
+  <div class="tr-card cb">
+    <div class="row">
+      {nums.map((n) => (
+        <button type="button" data-n={n} aria-label={`${n}筒を1枚見えた牌にする`}>
+          <span class="col"><b class="tr-num"></b><i></i></span>
+          <img src={withBase(`/brand/tiles/p${n}.webp`)} alt="" width="90" height="120" />
+          <small class="tr-num"></small>
+        </button>
+      ))}
+    </div>
+    <div class="out">
+      <p><span class="name"></span>のコンボ数 <b class="total tr-num"></b></p>
+      <dl>{kinds.map((k) => <div><dt>{k}</dt><dd class="tr-num"></dd></div>)}</dl>
+      <button type="button" class="reset">全部4枚に戻す</button>
+    </div>
+  </div>
+  <p class="tr-note">アプリの「コンボ数」と同じ数え方です。振り聴と、待ちの重みは入れていません。</p>
+
+  <style>
+    .cb .row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(3px, .8vw, 10px); }
+    .cb .row button { font: inherit; display: flex; flex-direction: column; align-items: center; padding: 0 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+    .cb .row button[aria-pressed='true'] { background: var(--page2); }
+    .cb .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 100%; height: 210px; }
+    .cb .col b { font-size: clamp(13px, 1.7vw, 19px); }
+    .cb .col i { width: 46%; height: 170px; transform-origin: 50% 100%; background: var(--c); border-radius: 4px 4px 0 0; transition: height .3s ease, background-color .3s ease; }
+    .cb .row img { width: 88%; max-width: 74px; height: auto; border-radius: 6px; background: #fbf5e4; box-shadow: 0 2px 0 #c9b98f, 0 5px 0 #17784a, 0 8px 12px rgba(0, 0, 0, .22); }
+    .cb .row small { margin-top: 14px; font-size: clamp(10.5px, 1.2vw, 13px); color: var(--sub); white-space: nowrap; }
+    .cb .out { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--rule); }
+    .cb .out p { margin: 0; font-weight: 700; }
+    .cb .total { margin-left: 8px; font-size: 40px; line-height: 1; font-family: var(--hfont); }
+    .cb dl { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; font-size: 14.5px; }
+    .cb dl div { display: flex; gap: 8px; } .cb dt { color: var(--sub); } .cb dd { margin: 0; font-weight: 700; }
+    .cb .reset { margin-left: auto; font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 6px 16px; border-radius: 6px; border: 1.5px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+    @media (max-width: 760px) { .cb { padding-inline: 10px; } .cb .col { height: 170px; } .cb .out { padding-inline: 8px; } .cb .reset { margin-left: 0; } }
+  </style>
+  <script>
+    const cb = document.querySelector('.cb')!;
+    const btn = [...cb.querySelectorAll<HTMLButtonElement>('.row button')];
+    const left = [0, 3, 1, 4, 2, 3, 4, 4, 2, 1];
+    let sel = 7;
+    const r = (n: number) => (n >= 1 && n <= 9 ? left[n] : 0);
+    const combo = (n: number) => [
+      (n - 2 >= 2 ? r(n - 2) * r(n - 1) : 0) + (n + 2 <= 8 ? r(n + 1) * r(n + 2) : 0),
+      n >= 2 && n <= 8 ? r(n - 1) * r(n + 1) : 0,
+      n === 3 ? r(1) * r(2) : n === 7 ? r(8) * r(9) : 0,
+      (r(n) * (r(n) - 1)) / 2,
+      r(n),
+    ];
+    const draw = () => {
+      btn.forEach((b, i) => {
+        const t = combo(i + 1).reduce((x, y) => x + y, 0);
+        const bar = b.querySelector<HTMLElement>('i')!;
+        bar.style.height = `${Math.max(3, (t / 58) * (matchMedia('(max-width: 760px)').matches ? 138 : 176))}px`;
+        bar.style.setProperty('--c', t > 38 ? '#d8402b' : t > 20 ? '#e59a2b' : t > 8 ? '#d9bb3a' : '#37a566');
+        b.querySelector('b')!.textContent = String(t);
+        b.querySelector('small')!.textContent = `残り${left[i + 1]}`;
+        b.setAttribute('aria-pressed', String(i + 1 === sel));
+      });
+      const c = combo(sel);
+      cb.querySelector('.name')!.textContent = `${sel}筒`;
+      cb.querySelector('.total')!.textContent = String(c.reduce((x, y) => x + y, 0));
+      cb.querySelectorAll('dd').forEach((d, i) => { d.textContent = String(c[i]); });
+    };
+    btn.forEach((b) => b.addEventListener('click', () => { sel = Number(b.dataset.n); left[sel] = left[sel] === 0 ? 4 : left[sel] - 1; draw(); }));
+    cb.querySelector('.reset')!.addEventListener('click', () => { left.fill(4); sel = 5; draw(); });
+    draw();
+  </script>
+</AppSite>

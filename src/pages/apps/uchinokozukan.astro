@@ -1,0 +1,100 @@
+---
+// uchinokozukan の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-uchinokozukan
+import AppSite from '../../components/AppSite.astro';
+import { withBase } from '../../lib/url';
+const themes = [['コーラルピンク', '#FF6B6B'], ['オーシャンブルー', '#4A90E2'], ['フォレストグリーン', '#27AE60'], ['ラベンダー', '#9B59B6'], ['サンセット', '#E67E22'], ['モノクローム', '#34495E'], ['ローズゴールド', '#E8A0A4'], ['ミント', '#5DD9C1']];
+---
+
+<AppSite
+  slug="uchinokozukan"
+  title="うちの子図鑑｜ペットと子供の写真をまとめて残すアルバム"
+  description="犬も、猫も、わが子も。「うちの子」ごとに写真と成長の記録をまとめるアルバムアプリ。広告なし、登録なしで始められます。iPhone・iPad 対応。"
+  themeColor="#fff4e4"
+  stamp="ペットと子供のアルバム"
+  heading="うちの子<br>図鑑"
+  lead={['かわいい、を', '1ページずつ。']}
+  heroAlt="段ボール箱から顔を出す子猫と、うちの子図鑑のアルバムを表示したスマホ"
+  ios="15.1"
+  featuresTitle="うちの子図鑑で、できること"
+  featuresLead="何千枚もの写真の中から、「うちの子」だけを集めた図鑑を作ります。"
+  chapters={[
+    { label: '1ページ目　集める', title: ['その子の写真だけが、', '並ぶアルバム。'], body: '写っている子を選んで写真を残します。1枚に何匹写っていても大丈夫。あとから「この子とこの子が一緒の写真」でも探せます。', shots: [{ src: 's1.webp', alt: '猫のモモとミミの写真が月ごとに並ぶ画面' }] },
+    { label: '2ページ目　育つ', title: ['大きくなったね、を', 'グラフで。'], body: '体重と身長を記録すると、育ちかたが線になって見えます。誕生日や、うちに来た日も入れておけば、一緒に過ごした日数も分かります。', shots: [{ src: 's2.webp', alt: '猫のモモの年齢と体重のグラフを表示した画面' }] },
+    { label: '3ページ目　見せる', title: ['スマホを渡しても、', 'あわてない。'], body: 'チャイルドロックをかけると、写真を消したり、直したり、買ったりする操作を4桁の暗証番号で止められます。小さい子にも、安心して見せられます。', shots: [{ src: 's4.webp', alt: 'チャイルドロック中で操作できないことを知らせる画面' }] },
+  ]}
+  more={[
+    { title: '広告は、ありません', body: '思い出を見る画面に、広告は出てきません。' },
+    { title: '犬も猫も、わが子も', body: '子供、犬、猫、その他の子。みんな同じ図鑑に入れられます。' },
+    { title: '◯年前の今日', body: '去年の今日、その前の今日。忘れていた1枚に、また会えます。' },
+    { title: '家族と見る', body: '招待コードで家族をグループに呼んで、写真を見せ合えます。コメントも残せます。' },
+  ]}
+  tryLabel="色を選んでみる"
+  steps={[
+    { title: '「うちの子」を登録する', body: '名前と種類、誕生日やうちに来た日を入れます。' },
+    { title: '写真を入れる', body: '写っている子を選んで保存します。' },
+    { title: 'ときどき、体重を量る', body: '記録がたまると、成長がグラフになります。' },
+  ]}
+  plan={{ title: '登録なし、無料で始める', lead: '家族と共有したり、機種変更に備えたりしたくなったら「全機能開放」をどうぞ。',
+    free: ['うちの子の登録と、写真の記録', '体重・身長のグラフ', 'チャイルドロック', '広告なし'], paidName: '全機能開放',
+    paid: ['写真と図鑑をクラウドに同期', '家族のグループを3つまで作れる', 'PDF の図鑑・写真の一括保存', '年間まとめと、すべての◯年前の今日', 'テーマの色を変えられる'],
+    note: '毎月の支払いか、買い切りを選べます。中身は同じです。クラウドの容量は、個人が5GB、グループが5GBです。料金はアプリの中に出ます。' }}
+  faq={[
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。登録なしで使う間は、写真は端末の中に保存されます。クラウドへの同期や、家族との共有をするときだけ、メールアドレスで登録します。' },
+    { q: '動画は入れられますか？', a: '入れられません。写真専用のアプリです。' },
+    { q: '家族も、お金を払う必要がありますか？', a: '招待された人は、無料のままで参加できます。' },
+    { q: '写真が知らない人に見られることはありますか？', a: '写真を一般に公開する機能はありません。共有したグループの中の人だけが見られます。' },
+    { q: 'Android でも使えますか？', a: 'Android 版は、テスターを募集しています。ご希望の方は、お問い合わせからご連絡ください。' },
+  ]}
+  closing="今日のかわいいを、1枚目に。"
+  relatedTitle="思い出を残す、SULab のアプリ"
+  related={['tabiato', 'my-meshi', 'bodolink']}
+  credit="画面の名前と記録は見本です。"
+>
+<div class="as-head">
+    <h2>図鑑を、うちの子の色に</h2>
+    <p>色を押すと、図鑑の見た目が変わります。</p>
+  </div>
+  <div class="zk">
+    <div class="tr-card card">
+      <img src={withBase('/apps/uchinokozukan/site/cat.webp')} alt="キャットタワーでくつろぐ猫のモモ" width="453" height="453" loading="lazy" />
+      <div>
+        <p class="kind">猫・男の子</p>
+        <h3>モモ</h3>
+        <dl><div><dt>年齢</dt><dd>1歳1ヶ月</dd></div><div><dt>うちに来て</dt><dd>337日</dd></div></dl>
+        <p class="tr-label">体重の記録</p>
+        <svg viewBox="0 0 320 120" role="img" aria-label="体重が3キロから5キロに増えたグラフ">
+          <path d="M20 20H310M20 60H310M20 100H310" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 5" />
+          <path class="fill" d="M30 100L300 22V104H30z" /><path class="line" d="M30 100L300 22" /><circle cx="30" cy="100" r="6" /><circle cx="300" cy="22" r="6" />
+          <text x="42" y="92">3 kg</text><text x="252" y="18">5 kg</text>
+        </svg>
+      </div>
+    </div>
+    <div class="sw" role="group" aria-label="テーマの色">
+      {themes.map(([n, c], i) => <button type="button" data-c={c} aria-pressed={i === 0 ? 'true' : 'false'}><i style={`background:${c}`}></i>{n}</button>)}
+    </div>
+  </div>
+  <p class="tr-note">アプリで選べる8色です。色の変更は「全機能開放」で使えます。</p>
+
+  <style>
+    .zk { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; align-items: center; }
+    .zk .card { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: center; border-top: 12px solid var(--theme); transition: border-color .25s; }
+    .zk .card > img { width: 100%; height: auto; border-radius: 16px; }
+    .zk h3 { font-family: var(--hfont); font-size: 34px; line-height: 1.4; }
+    .kind { display: inline-block; margin: 0; padding: 2px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--theme) 24%, #fff); }
+    .zk dl { display: flex; gap: 26px; margin: 8px 0 16px; } .zk dt { font-size: 12.5px; color: var(--sub); } .zk dd { margin: 0; font-size: 18px; font-weight: 700; }
+    .zk svg { width: 100%; height: auto; color: var(--ink); } .zk text { font-size: 14px; font-weight: 700; fill: var(--ink); }
+    .zk .line { fill: none; stroke: var(--theme); stroke-width: 4; } .zk .fill { fill: var(--theme); opacity: .18; } .zk circle { fill: var(--theme); }
+    .sw { display: grid; gap: 8px; }
+    .sw button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 14px 6px 8px; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); background: rgba(255, 255, 255, .82); border: 2px solid transparent; border-radius: 99px; cursor: pointer; }
+    .sw button[aria-pressed='true'] { background: #fff; border-color: var(--ink); }
+    .sw i { width: 28px; height: 28px; border-radius: 50%; }
+    @media (max-width: 960px) { .zk { grid-template-columns: 1fr; } .sw { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .zk .card { grid-template-columns: 1fr; gap: 18px; } .sw button { font-size: 12px; gap: 6px; padding-right: 6px; text-align: left; white-space: nowrap; } .sw i { flex: none; width: 24px; height: 24px; } }
+  </style>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.sw button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.sw button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.body.style.setProperty('--theme', b.dataset.c!);
+    }));
+  </script>
+</AppSite>

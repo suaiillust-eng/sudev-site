@@ -1,0 +1,204 @@
+---
+/**
+ * アプリ専用の HP の骨組み（データ雀以外の 11 本）。中身は pages/apps/<slug>.astro、色は styles/app-site.css の .as-<slug>。
+ * 絵と画面は public/apps/<slug>/site/（作り方は scripts/site-art/）。
+ * 「触って試せる」所は slot に入れる（できることの次に出る）。
+ */
+import Base from '../layouts/Base.astro';
+import RequestForm from './RequestForm.astro';
+import { apps, appBySlug, type App } from '../data/apps';
+import { site } from '../data/site';
+import { withBase } from '../lib/url';
+import '../styles/app-site.css';
+
+type Shot = { src: string; alt: string };
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  themeColor: string;
+  stamp: string;
+  /** 入口の大きな名前（長い名前を分けたいときだけ） */
+  heading?: string;
+  lead: string[];
+  heroAlt: string;
+  /** 必要な iOS（ストアの表示どおり） */
+  ios: string;
+  featuresTitle: string;
+  featuresLead: string;
+  chapters: { label: string; title: string[]; body: string; shots: Shot[]; cut?: boolean; /** 横画面のアプリ: 画面を横向きのスマホで見せる。後ろに敷く絵の名前 */ land?: string }[];
+  more: { title: string; body: string }[];
+  /** 触って試せる所へのリンクの名前（上の帯） */
+  tryLabel: string;
+  steps: { title: string; body: string }[];
+  plan?: { title: string; lead: string; free: string[]; paidName: string; paid: string[]; note: string };
+  faq: { q: string; a: string }[];
+  closing: string;
+  links?: { label: string; href: string }[];
+  relatedTitle: string;
+  related: string[];
+  credit?: string;
+}
+const p = Astro.props;
+const app = appBySlug(p.slug)!;
+const img = (name: string) => withBase(`/apps/${p.slug}/site/${name}`);
+const small = `iPhone・iPad 対応（iOS ${p.ios} 以降）／基本無料`;
+const related = p.related.map(appBySlug).filter((a): a is App => Boolean(a));
+const others = apps.filter((a) => a.slug !== p.slug && !related.includes(a));
+const thumb = (a: App) => (a.slug === 'data-jong' ? '/apps/data-jong/site/hero.webp' : `/apps/${a.slug}/site/hero-s.webp`);
+---
+
+<Base
+  title={p.title}
+  description={p.description}
+  path={`/apps/${p.slug}`}
+  ogImage={`/apps/${p.slug}/card.jpg`}
+  solo={{ bodyClass: `as as-${p.slug}`, icon: `/apps/${p.slug}/site/icon.png`, themeColor: p.themeColor, siteName: app.name }}
+>
+  <header class="as-bar" id="top">
+    <div class="as-wrap as-bar-in">
+      <a class="as-name" href="#top"><img src={img('icon.png')} alt="" width="34" height="34" />{app.name}</a>
+      <nav aria-label="ページの中">
+        <a class="pc" href="#features">できること</a>
+        <a class="pc" href="#try">{p.tryLabel}</a>
+        <a class="pc" href="#howto">使い方</a>
+        <a class="pc" href="#faq">よくある質問</a>
+        <a class="as-tag" href="#download">ダウンロード</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="as-hero" aria-label={app.name}>
+      <picture>
+        <source media="(max-width: 760px)" srcset={img('hero-tall.webp')} width="1170" height="2000" />
+        <img class="as-hero-img" src={img('hero.webp')} alt={p.heroAlt} width="2400" height="1350" fetchpriority="high" />
+      </picture>
+      <div class="as-wrap as-hero-copy">
+        <p class="as-stamp">{p.stamp}</p>
+        <h1 set:html={p.heading ?? app.name} />
+        <p class="as-lead">{p.lead.map((l) => <span>{l}</span>)}</p>
+        <a class="as-badge" href={app.appStoreUrl} target="_blank" rel="noopener" data-track-slug={app.slug}>
+          <img src={withBase('/brand/badges/app-store-ja.svg')} width="147" height="54" alt={`${app.name} を App Store からダウンロード`} />
+        </a>
+        <p class="as-small">{small}</p>
+      </div>
+    </section>
+
+    <section class="as-page" id="features">
+      <div class="as-wrap">
+        <div class="as-head"><h2>{p.featuresTitle}</h2><p>{p.featuresLead}</p></div>
+        {p.chapters.map((c, i) => (
+          <article class:list={['as-ch', i % 2 === 1 && 'flip', c.land && 'land']}>
+            <div class="as-txt">
+              <p class="as-no"><i aria-hidden="true"></i>{c.label}</p>
+              <h3>{c.title.map((t) => <span>{t}</span>)}</h3>
+              <p>{c.body}</p>
+            </div>
+            {c.land ? (
+              <div class="as-pic as-land">
+                <img class="as-back" src={img(c.land)} alt="" width="1100" height="860" loading="lazy" />
+                {c.shots.map((s) => <figure class="as-side"><img src={img(s.src)} alt={s.alt} width="1600" height="736" loading="lazy" /></figure>)}
+              </div>
+            ) : (
+              <div class:list={['as-pic', c.shots.length > 1 && 'as-two', c.cut && 'as-cut']}>
+                {c.shots.map((s) => <figure class="as-phone"><img src={img(s.src)} alt={s.alt} width="431" height="943" loading="lazy" /></figure>)}
+              </div>
+            )}
+          </article>
+        ))}
+        <ul class="as-more">{p.more.map((m) => <li><h3>{m.title}</h3><p>{m.body}</p></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="as-deep" id="try"><div class="as-wrap"><slot /></div></section>
+
+    <section class="as-page" id="howto">
+      <div class="as-wrap">
+        <div class="as-head"><h2>使い方は、3つだけ</h2></div>
+        <ol class="as-steps">{p.steps.map((s, i) => <li><span>{i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
+      </div>
+    </section>
+
+    {p.plan && (
+      <section class="as-page alt" id="plan">
+        <div class="as-wrap">
+          <div class="as-head"><h2>{p.plan.title}</h2><p>{p.plan.lead}</p></div>
+          <div class="as-plans">
+            <section><h3>無料</h3><ul>{p.plan.free.map((f) => <li>{f}</li>)}</ul></section>
+            <section class="is-paid"><h3>{p.plan.paidName}</h3><ul>{p.plan.paid.map((f) => <li>{f}</li>)}</ul></section>
+          </div>
+          <p class="as-note">{p.plan.note}</p>
+        </div>
+      </section>
+    )}
+
+    <section class:list={['as-page', !p.plan && 'alt']} id="faq">
+      <div class="as-wrap as-narrow">
+        <div class="as-head"><h2>よくある質問</h2></div>
+        <div class="as-faq">{p.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </div>
+    </section>
+
+    <section class="as-deep as-dl" id="download">
+      <div class="as-wrap">
+        <img src={img('icon.png')} alt="" width="112" height="112" loading="lazy" />
+        <h2>{p.closing}</h2>
+        <a class="as-badge" href={app.appStoreUrl} target="_blank" rel="noopener" data-track-slug={app.slug}>
+          <img src={withBase('/brand/badges/app-store-ja.svg')} width="153" height="56" loading="lazy" alt={`${app.name} を App Store からダウンロード`} />
+        </a>
+        <p class="as-small">{small}</p>
+        {app.notice && <p class="as-notice">{app.notice}です。ご希望の方は<a href={withBase('/contact/')}>お問い合わせ</a>からどうぞ。</p>}
+      </div>
+    </section>
+
+    <section class="as-page" id="request">
+      <div class="as-wrap as-narrow">
+        <div class="as-head"><h2>ほしい機能を、教えてください</h2></div>
+        <RequestForm compact app={app} />
+      </div>
+    </section>
+
+    <section class="as-page alt" id="apps">
+      <div class="as-wrap">
+        <div class="as-head"><h2>{p.relatedTitle}</h2></div>
+        <ul class="as-apps">
+          {related.map((a) => (
+            <li><a href={withBase(`/apps/${a.slug}/`)}>
+              <img class="shot" src={withBase(thumb(a))} alt="" width="800" height="450" loading="lazy" />
+              <div class="t"><img src={withBase(a.icon)} alt="" width="52" height="52" loading="lazy" /><div><h3>{a.name}</h3><p>{a.tagline}</p></div></div>
+            </a></li>
+          ))}
+        </ul>
+        <ul class="as-others">
+          {others.map((a) => <li><a href={withBase(`/apps/${a.slug}/`)}><img src={withBase(a.icon)} alt="" width="32" height="32" loading="lazy" />{a.name}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="as-foot">
+    <div class="as-wrap">
+      <p class="as-foot-name">{app.name}</p>
+      <nav aria-label={`${app.name}について`}>
+        {(p.links ?? [{ label: 'プライバシーポリシー', href: withBase('/privacy/') }]).map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={withBase('/contact/')}>お問い合わせ</a>
+        <a href={withBase('/')}>{site.name} のサイト</a>
+      </nav>
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p class="credit">{p.credit ?? '画面の記録は見本です。'}Apple、Appleのロゴ、App Storeは、米国および他の国々で登録されたApple Inc.の商標です。</p>
+    </div>
+  </footer>
+
+  <script>
+    // 見えたら、ふわっと出す（動きを減らす設定の人と、動かない環境では最初から見えている）
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.as-ch, .as-more li, .as-steps li, .as-plans > section, .as-apps > li').forEach((el) => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); }
+      });
+    }
+  </script>
+</Base>

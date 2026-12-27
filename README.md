@@ -15,7 +15,7 @@ npm run assets   # OGP画像・favicon・ヘッダー用アバターを再生成
 ### アプリを追加・編集する
 
 `src/data/apps.ts` の `apps` 配列だけを編集すれば、トップページのカードも詳細ページ
-（`/apps/<slug>`）も自動で増える。
+（`/apps/<slug>`）も自動で増える（今の 12 本はそれぞれ専用の HP を持つ。下の「アプリの専用 HP」）。
 
 ```ts
 {
@@ -194,8 +194,8 @@ export const featuredApps = ['data-jong', 'my-meshi', 'lexlinka'];
 ## 共有したときのカード（OGP）
 
 X などにリンクを貼ったときの画像は、アプリごとに別にしてある（1200×630）。
-データ雀は `public/apps/data-jong/site/card.png`（広告のリンク先のページと共用）、ほかは `public/apps/<slug>/card.jpg`、それ以外のページは共通の `public/og.jpg`。
-アプリを足したり、名前・一言・アイコン・1 枚目の画面を変えたりしたら `python3 scripts/generate-cards.py` を実行する
+データ雀は `public/apps/data-jong/site/card.png`（広告のリンク先のページと共用）、ほかは `public/apps/<slug>/card.jpg`（専用の HP の入口の絵に名前と一言を載せる）、それ以外のページは共通の `public/og.jpg`。
+アプリを足したり、名前・一言・アイコン・入口の絵を変えたりしたら `python3 scripts/generate-cards.py` を実行する
 （データ雀も作り直すときは、引数に `~/mahjong-score-expo/marketing/play-store/raw` を渡す）。
 
 ## アクセス計測（自分の閲覧は必ず除外する）
@@ -220,13 +220,37 @@ X などにリンクを貼ったときの画像は、アプリごとに別にし
 
 ## データ雀の専用 HP
 
-`/apps/data-jong/` だけは、ほかのアプリの共通のページ（`[slug].astro`）ではなく、専用の HP（`src/pages/apps/data-jong.astro`・`src/styles/data-jong.css`）。
+`/apps/data-jong/` は、ほかのアプリの専用 HP の骨組み（下）も使わない、単独で作った HP（`src/pages/apps/data-jong.astro`・`src/styles/data-jong.css`）。
 サイトのヘッダーとフッターは出さず、`Base.astro` の `solo` でタブのアイコンやタイトルもデータ雀のものにしている。
 
 - 機能・データの一覧・無料とプレミアムのちがい・質問は、`data-jong.astro` の上のほうの一覧を直す（`apps.ts` の `features` は使わない）
 - データ雀の X（@datajan_app）は、`data-jong.astro` の `xHandle` に @ なしで入れてある（空にすると出ない）
 - 「SULab の麻雀アプリ」は `mahjong` の並び。それ以外のアプリは下に小さく出る
 - 画像と動画は `public/apps/data-jong/site/`（作り直しは `~/mahjong-score-expo/marketing/site-art/build.sh`）。画面は見本の名前と成績だけを使い、ポイントの合計や「収支」は写さない
+
+## アプリの専用 HP（データ雀以外の 11 本）
+
+どのアプリも `src/pages/apps/<slug>.astro` が専用の HP。骨組みは共通の `src/components/AppSite.astro`、形とアプリごとの色・書体は
+`src/styles/app-site.css`（`body.as-<slug>`）。
+
+- できること・使い方・無料と有料のちがい・質問は、各ページの上のほうの一覧を直す（`apps.ts` の `description`・`features` は使わない。名前・一言・ストアのリンクは `apps.ts` から）
+- 「触って試せる」所は各ページの中にある。語源・ボードゲーム・旅跡のコレクションの一覧は `src/data/app-sites/`（アプリのデータから取り出したもの。アプリ側が変わったら合わせる）
+- 専用のページがまだ無いアプリは、今までどおり `[slug].astro` の共通のページになる
+- 入口の絵は 3 通り。直したら最後に `assets.py` と `generate-cards.py` を実行する
+  - 写真（マイめし・旅跡・BodoLink・うちの子図鑑・AIlluNote）: フリー写真にアプリの画面を重ねる（`compose.py`。出どころは `scripts/site-art/photos/README.md`）
+  - 画面だけ（LexLinka・設定判別・Cost Timeline）: アプリの画面を 3 枚並べる（`compose.py`）
+  - 3D（コンボ計算・卓見・雀リーグ）: Blender で描く（`build.sh`・`scenes.py`。`~/MahjongReader` などの牌の絵も読む）
+
+- 卓見は横画面のアプリなので、章に `land: '<後ろに敷く絵>'` を付けて、横向きのスマホの枠で見せる。画面（`public/apps/takken/site/s-*.webp`・1600×736）は、
+  広告と課金を外したアプリの写しに見本の一局を入れ、iPhone 17 のシミュレーターで撮ったもの（2026-12-27。ストアの画像は小さくて使えない）
+
+```bash
+python3 scripts/site-art/screens.py <画面の置き場>      # ストアの画像からスマホの画面を切り出す
+python3 scripts/site-art/compose.py <画面の置き場>      # 写真と画面の絵を組み立てる（数秒）
+bash scripts/site-art/build.sh <画面の置き場> [slug ...] # 麻雀の 3 本を描く（数分）
+python3 scripts/site-art/assets.py <画面の置き場>       # public/apps/<slug>/site/ に入れる
+python3 scripts/generate-cards.py                      # 共有のカードを作り直す
+```
 
 ## 広告のリンク先（端末で振り分けるページ）
 
@@ -264,7 +288,8 @@ src/
   data/apps.ts      アプリ情報（ここだけ触れば増減できる）
   data/site.ts      サイト名・X・問い合わせ先
   pages/index.astro トップページ
-  pages/apps/[slug].astro  アプリ詳細ページ（自動生成）
+  pages/apps/<slug>.astro  アプリの専用 HP（骨組みは components/AppSite.astro）
+  pages/apps/[slug].astro  専用 HP がまだ無いアプリの詳細ページ（自動生成）
   pages/articles/          記事の一覧と個別ページ（content/articles/*.md から自動生成）
   content/articles/        記事の Markdown
   content.config.ts        記事の frontmatter の形

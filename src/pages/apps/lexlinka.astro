@@ -1,0 +1,107 @@
+---
+// lexlinka の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-lexlinka
+import AppSite from '../../components/AppSite.astro';
+import roots from '../../data/app-sites/lexlinka.json';
+---
+
+<AppSite
+  slug="lexlinka"
+  title="LexLinka｜接頭辞・接尾辞・語源から覚える英単語"
+  description="英単語を部品に分けて、意味のつながりで覚える学習アプリ。英単語2,278語・接頭辞61・接尾辞50を収録。iPhone・iPad 対応。"
+  themeColor="#10173f"
+  stamp="部品で覚える英単語"
+  lead={['ab-（離れて）', '＋ rupt（裂ける）', '＝ abrupt（突然の）']}
+  heroAlt="LexLinka の画面。abrupt の解説、ホーム、接頭辞コースの3枚"
+  ios="17.0"
+  featuresTitle="丸暗記を、やめよう"
+  featuresLead="英単語の多くは、部品の組み合わせでできています。部品が分かると、知らない単語の意味も見えてきます。"
+  chapters={[
+    { label: 'dis-　分ける', title: ['単語を開くと、', '部品が見える。'], body: '接頭辞、語源、接尾辞。単語がどんな部品でできているかを分けて見せます。部品の意味を足すと、単語の意味になる。その仕組みごと覚えられます。例文は1語に2つずつ。', shots: [{ src: 's4.webp', alt: 'abrupt を ab- と rupt に分けて説明する画面' }] },
+    { label: 'inter-　つなぐ', title: ['ひとつ覚えると、', '仲間もついてくる。'], body: '単語から部品へ、部品から同じ部品を持つ仲間の単語へ。タップでたどっていくうちに、覚えた知識が次の単語につながります。', shots: [{ src: 's3.webp', alt: 'co- / com- / con- の意味と代表的な単語が並ぶ画面' }] },
+    { label: 're-　くり返す', title: ['1日1枚、', '忘れたころに復習。'], body: '接頭辞コースと接尾辞コースを、1日1枚ずつじっくり進めます。復習はカードをめくる形。覚えたものは「習得済み」にして、分けておけます。', shots: [{ src: 's2.webp', alt: '接頭辞コースと接尾辞コースを選ぶ画面' }, { src: 's1.webp', alt: '学習と復習を選ぶホーム画面' }] },
+  ]}
+  more={[
+    { title: '2,278語を収録', body: '接頭辞61、接尾辞50とあわせて収録。例文も1語に2つずつあります。' },
+    { title: '難しさは5段階', body: '中学、高校基本、高校応用、大学受験、TOEIC。今の自分に合うところから見られます。' },
+    { title: '日本語からも探せる', body: '英単語でも、日本語の意味でも検索できます（プレミアム）。' },
+    { title: 'お気に入り', body: '気になった単語や部品を集めて、あとでまとめて見返せます。' },
+  ]}
+  tryLabel="単語を分けてみる"
+  steps={[
+    { title: '今日の1枚を学ぶ', body: '接頭辞か接尾辞のコースを選びます。' },
+    { title: '仲間の単語をたどる', body: '気になった単語を押すと、分解と例文が出ます。' },
+    { title: '復習で確かめる', body: 'カードをめくって、覚えたかどうかを見ます。' },
+  ]}
+  plan={{ title: '毎日の1枚は、無料で', lead: 'どんどん進めたい人には、プレミアムがあります。',
+    free: ['各コース、1日1枚の学習', '広告を見ると、学習できる枚数が増える', '復習', '単語の一覧とお気に入り'], paidName: 'プレミアム',
+    paid: ['学習し放題', '接頭辞・接尾辞・語源の一覧', '検索', 'すべての広告が消える'],
+    note: '無料版には広告が出ます。プレミアムは自動更新のサブスクリプションで、料金はアプリの中に出ます。' }}
+  faq={[
+    { q: 'どのくらいのレベルから使えますか？', a: '中学の単語から TOEIC の単語まで入っています。難しさで絞り込めるので、合うところから始められます。' },
+    { q: '発音は聞けますか？', a: '音声はありません。カタカナと発音記号で表示しています。' },
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。学習の記録は端末の中に保存されます。' },
+    { q: '語源のコースはありますか？', a: '今のコースは接頭辞と接尾辞です。語源のコースは、今後追加する予定です。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="今日の1枚から、始めよう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/lexlinka-support/privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/lexlinka-support/terms.html' },
+  ]}
+  relatedTitle="SULab のほかのアプリ"
+  related={['aillunote', 'cost-timeline', 'tabiato']}
+  credit=" "
+>
+<div class="as-head">
+    <h2>ひとつの語源から、いくつ覚えられる？</h2>
+    <p>語源を選んで、単語を押してみてください。アプリに入っている本物のデータです。</p>
+  </div>
+  <div class="tr-card lx" data-roots={JSON.stringify(roots)}>
+    <div class="tr-chips rs">
+      {roots.map((r, i) => <button type="button" data-r={i} aria-pressed={i === 0 ? 'true' : 'false'}>{r.root}<small>{r.words[0].r.m.split('・')[0]}</small></button>)}
+    </div>
+    <div class="parts" aria-live="polite">
+      {(() => { const w = roots[0].words[0]; return (<>
+        {w.p && <span class="b p"><b>{w.p.t}</b>{w.p.m}</span>}<span class="b r"><b>{w.r.t}</b>{w.r.m}</span>{w.s && <span class="b s"><b>{w.s.t}</b>{w.s.m}</span>}
+        <span class="eq"><b>{w.w}</b>{w.m}</span></>); })()}
+    </div>
+    <p class="tr-label">同じ語源の仲間</p>
+    <div class="tr-chips ws">{roots[0].words.map((w, i) => <button type="button" data-w={i} aria-pressed={i === 0 ? 'true' : 'false'}>{w.w}</button>)}</div>
+  </div>
+
+  <style is:global>
+    .lx .rs small { margin-left: 8px; font-size: 12.5px; font-weight: 600; opacity: .8; }
+    .lx .tr-chips button { font-family: var(--hfont); font-size: 17px; }
+    .lx .parts { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin: 26px 0 28px; min-height: 232px; align-content: flex-start; }
+    .lx .parts span { font-size: 14px; line-height: 1.6; }
+    .lx .parts b { display: block; font-family: var(--hfont); font-size: clamp(22px, 3vw, 32px); line-height: 1.3; }
+    .lx .b { flex: 1 1 200px; padding: 16px 20px; border-radius: 8px; color: #fff; background: var(--main); border: 1px solid var(--hl); box-shadow: inset 0 0 0 4px var(--main), inset 0 0 0 5px color-mix(in srgb, var(--hl) 60%, transparent); }
+    .lx .b b { color: var(--hl); }
+    .lx .eq { flex: 1 0 100%; padding: 8px 4px 0; font-size: 17px !important; color: var(--ink); }
+    .lx .eq b { font-size: clamp(34px, 5vw, 52px); }
+    @media (max-width: 760px) { .lx .parts { min-height: 390px; } }
+  </style>
+  <script>
+    type Part = { t: string; m: string } | null;
+    type Word = { w: string; m: string; p: Part; r: Part; s: Part };
+    const lx = document.querySelector<HTMLElement>('.lx')!;
+    const roots: { root: string; words: Word[] }[] = JSON.parse(lx.dataset.roots!);
+    let r = 0;
+    const el = (cls: string, big: string, text: string) => { const s = document.createElement('span'); s.className = cls; const b = document.createElement('b'); b.textContent = big; s.append(b, text); return s; };
+    const show = (i: number) => {
+      const w = roots[r].words[i];
+      const box = lx.querySelector('.parts')!;
+      box.replaceChildren(...([['b p', w.p], ['b r', w.r], ['b s', w.s]] as [string, Part][]).flatMap(([c, x]) => (x ? [el(c, x.t, x.m)] : [])), el('eq', w.w, w.m));
+      lx.querySelectorAll('[data-w]').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    };
+    lx.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+      if (!b) return;
+      if (b.dataset.w) return show(Number(b.dataset.w));
+      r = Number(b.dataset.r);
+      lx.querySelectorAll('[data-r]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      lx.querySelector('.ws')!.replaceChildren(...roots[r].words.map((w, i) => { const x = document.createElement('button'); x.type = 'button'; x.dataset.w = String(i); x.textContent = w.w; return x; }));
+      show(0);
+    });
+  </script>
+</AppSite>

@@ -1,0 +1,98 @@
+---
+// tabiato の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-tabiato
+import AppSite from '../../components/AppSite.astro';
+import collections from '../../data/app-sites/tabiato.json';
+---
+
+<AppSite
+  slug="tabiato"
+  title="旅跡（タビアト）｜訪れた場所を残す、自分だけの旅の地図"
+  description="行った場所にピンを立てて、写真とメモを残す旅の記録アプリ。日本の世界遺産や国立公園を巡るコレクションつき。iPhone・iPad 対応。"
+  themeColor="#0b4a78"
+  stamp="旅の記録アプリ"
+  lead={['行った場所に、ピンを立てる。', '日本地図が、', '思い出で埋まっていく。']}
+  heroAlt="朝日に染まる富士山と、旅跡の日本地図を表示したスマホ"
+  ios="16.4"
+  featuresTitle="旅跡で、できること"
+  featuresLead="写真フォルダに散らばった旅を、1枚の地図の上に集めます。"
+  chapters={[
+    { label: '1日目　立てる', title: ['行った場所が、', '地図に残る。'], body: '地図の上に「訪問済み」のピンを立てるだけ。まだ行っていない場所は「行きたい」のピンで残しておけば、次の旅の計画になります。', shots: [{ src: 's1.webp', alt: '日本地図に訪れた場所のピンが並ぶ画面' }] },
+    { label: '2日目　残す', title: ['写真も、メモも、', 'その場所といっしょに。'], body: 'ピンには写真とメモ、訪れた日を付けられます。ピンを開けば、その日の景色がすぐに戻ってきます。時系列に並べて、旅の順番にたどることもできます。', shots: [{ src: 's2.webp', alt: '白神山地の写真と訪問日を表示した画面' }] },
+    { label: '3日目　集める', title: ['世界遺産も、国立公園も。', '巡るほど、埋まっていく。'], body: '日本の世界遺産26か所、国立公園35か所、名城50か所。訪れた場所を記録すると、達成度が数字と帯で伸びていきます。', shots: [{ src: 's3.webp', alt: '世界遺産・国立公園・名城の達成度を表示した画面' }] },
+  ]}
+  more={[
+    { title: '家族や友達と、ひとつの地図', body: '共有グループを作って招待コードを送ると、ピンと写真を一緒に残せます。作るのは Pro、招待された人は無料のまま参加できます。' },
+    { title: '統計で見る', body: '訪れた都道府県の数、訪問地点の数、行きたい場所の数がまとまって出ます。' },
+    { title: 'ピンは後から直せる', body: '場所の移動も、写真やメモの直しも、いつでもできます。' },
+    { title: '登録なしで始められる', body: 'アカウントを作らなくても使えます。記録は端末の中に保存されます。' },
+  ]}
+  tryLabel="巡った場所を数える"
+  steps={[
+    { title: '「+ ピンを作成」を押す', body: '地図で場所を決めて、ピンを立てます。' },
+    { title: '写真とメモを付ける', body: '訪れた日も入れておくと、時系列で見返せます。' },
+    { title: '地図を眺める', body: 'ピンが増えるほど、自分だけの地図になっていきます。' },
+  ]}
+  plan={{ title: '旅の記録は、無料で', lead: 'もっとたくさん残したい人、誰かと残したい人には Pro があります。',
+    free: ['ピン 200件まで', '写真 端末に合計1,000枚まで', '世界遺産・国立公園のコレクション', '共有グループへの参加'], paidName: 'Pro',
+    paid: ['ピンが無制限', '写真 3,000枚までクラウドに保存', 'クラウド同期・バックアップ', '共有グループを作れる', 'コレクションをすべて解放（日本の名城）', '広告なし'],
+    note: 'コレクションの場所は、ピンの件数に数えません。無料版には広告が出ます。Pro は自動更新のサブスクリプションで、料金はアプリの中に出ます。' }}
+  faq={[
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。機種変更での引き継ぎやクラウド同期を使うときだけ、Apple でのサインインと Pro が必要です。' },
+    { q: '共有グループは何人まで入れますか？', a: '1つのグループに10人までです。作る人は Pro が必要ですが、招待された人は無料プランのままで参加できます。' },
+    { q: '共有した地図は、誰が直せますか？', a: 'グループのメンバーは、お互いのピンを編集したり消したりできます。信頼できる家族や友達との共有に使ってください。' },
+    { q: '名城のコレクションだけ使えますか？', a: '使えます。Pro に入らずに、日本の名城だけを買い切りで追加することもできます。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="次の旅から、地図に残そう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/tabiato/privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/tabiato/terms.html' },
+  ]}
+  relatedTitle="思い出を残す、SULab のアプリ"
+  related={['my-meshi', 'uchinokozukan', 'bodolink']}
+>
+<div class="as-head">
+    <h2>あなたは、いくつ巡りましたか？</h2>
+    <p>アプリに入っている本物の一覧です。行ったことのある場所を押してみてください。</p>
+  </div>
+  <div class="tr-card book">
+    <div class="tr-chips tabs">
+      {collections.map((c, i) => <button type="button" data-tab={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+    </div>
+    {collections.map((c, i) => (
+      <div class="col" data-col={i} hidden={i !== 0}>
+        <p class="count"><b class="tr-num">0</b><span>/ {c.spots.length} か所{!c.free && '（Pro・買い切りで解放）'}</span></p>
+        <div class="bar"><i></i></div>
+        <ul>{c.spots.map((s) => <li><button type="button" aria-pressed="false">{s}</button></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <p class="tr-note">ここで押した数は保存されません。アプリでは、訪れた場所が地図にも記録されます。</p>
+
+  <style>
+    .book .count { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 8px; color: var(--sub); }
+    .book .count b { font-size: 54px; line-height: 1; color: var(--mark); font-family: var(--hfont); }
+    .bar { height: 10px; border-radius: 5px; background: var(--page2); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 100%; background: var(--mark); transform: scaleX(0); transform-origin: 0 0; transition: transform .35s ease; }
+    .book ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
+    .book li button { font: inherit; font-size: 14px; line-height: 1.5; text-align: left; padding: 8px 14px; min-height: 40px; border-radius: 8px; border: 1.5px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; }
+    .book li button[aria-pressed='true'] { background: #fdeae6; border-color: var(--mark); color: #a3260f; font-weight: 700; }
+  </style>
+  <script>
+    const book = document.querySelector('.book')!;
+    book.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      if (b.dataset.tab) {
+        book.querySelectorAll('[data-tab]').forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
+        book.querySelectorAll<HTMLElement>('[data-col]').forEach((c) => { c.hidden = c.dataset.col !== b.dataset.tab; });
+        return;
+      }
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      const col = b.closest<HTMLElement>('[data-col]')!;
+      const n = col.querySelectorAll('li [aria-pressed="true"]').length;
+      col.querySelector('.count b')!.textContent = String(n);
+      col.querySelector<HTMLElement>('.bar i')!.style.transform = `scaleX(${n / col.querySelectorAll('li').length})`;
+    });
+  </script>
+</AppSite>

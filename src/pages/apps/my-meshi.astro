@@ -1,0 +1,109 @@
+---
+// my-meshi の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-my-meshi
+import AppSite from '../../components/AppSite.astro';
+
+/** 並べ替えの見本（店と評価はアプリの画面の見本と同じ。距離は見本） */
+const shops = [
+  { name: '焼肉', star: 4.6, date: '2026-03-17', km: 3.2, tag: 'ごほうび' },
+  { name: 'ケーキバイキングのお店', star: 4.5, date: '2025-12-18', km: 1.4, tag: 'デザート' },
+  { name: 'ラーメン屋', star: 4.0, date: '2025-08-14', km: 0.4, tag: 'ひとりで' },
+  { name: '焼き鳥', star: 3.7, date: '2025-07-09', km: 0.9, tag: '夜' },
+];
+---
+
+<AppSite
+  slug="my-meshi"
+  title="マイめし｜自分だけの外食レビューを地図に残す"
+  description="行ったお店にピンを立てて、写真・評価・メモを残すグルメ記録アプリ。他人の口コミは載らない、自分の舌だけの地図。iPhone・iPad 対応。"
+  themeColor="#fffaf3"
+  stamp="自分専用のグルメ記録"
+  lead={['他人の星より、', '自分の「うまい」。', '食べた店を、地図に残す。']}
+  heroAlt="明るいテーブルに置かれたラーメンと、マイめしの地図を表示したスマホ"
+  ios="16.4"
+  featuresTitle="マイめしで、できること"
+  featuresLead="口コミは出てきません。並ぶのは、自分で食べて、自分で付けた評価だけです。"
+  chapters={[
+    { label: '一品目　地図', title: ['行ったお店に、', 'ピンを立てる。'], body: '食べたお店を地図の上に残します。まだ行っていない気になるお店は「行きたい」で立てておけば、近くへ出かけた日に思い出せます。', shots: [{ src: 's1.webp', alt: '地図に行ったお店のピンが並ぶ画面' }] },
+    { label: '二品目　評価', title: ['写真と、星と、', 'ひとことメモ。'], body: '評価は5段階か10段階。4.5のように細かく付けられます。迷ったら、写真とメモだけ先に残して、評価は後からでもかまいません。', shots: [{ src: 's2.webp', alt: 'ケーキの写真と4.5の評価、メモを表示した画面' }] },
+    { label: '三品目　一覧', title: ['「今日どこ行く？」に、', '自分の記録が答える。'], body: '高評価順、近い順、時系列順に並べ替え。外れのない店を、いちばん信用できる人、つまり自分に聞けます。', shots: [{ src: 's3.webp', alt: '評価の高い順にお店が並ぶ一覧の画面' }] },
+  ]}
+  more={[
+    { title: '好きな言葉でタグ付け', body: '「深夜」「一人で入れる」など、自分の言葉で分けられます。前に使ったタグは候補に出ます。' },
+    { title: '地図をしぼり込む', body: '星がいくつ以上の店だけを地図に出せます。未評価の店を含めるかも選べます。' },
+    { title: 'お店の数に上限なし', body: '無料でも、ピンはいくつでも立てられます。' },
+    { title: '登録なしで始められる', body: 'アカウントを作らなくても使えます。記録は端末の中に保存されます。' },
+  ]}
+  tryLabel="並べ替えてみる"
+  steps={[
+    { title: '「+ ピンを作成」を押す', body: '地図でお店の場所を決めます。' },
+    { title: '写真と評価を残す', body: '星とメモ、タグを付けて保存します。' },
+    { title: 'おなかがすいたら開く', body: '近い順に並べれば、次の一軒が決まります。' },
+  ]}
+  plan={{ title: '食べた記録は、無料で', lead: '機種変更や紛失に備えたい人には Pro があります。',
+    free: ['ピンの数に上限なし', '写真 端末に1,000枚まで', '評価・タグ・メモ', '並べ替えと、しぼり込み'], paidName: 'Pro',
+    paid: ['クラウドに自動バックアップ', '写真 3,000枚までクラウドに保存', '機種変更・紛失でも復元できる', '広告なし'],
+    note: '無料版には広告が出ます。Pro は自動更新のサブスクリプションです。端末に残せる写真を2,000枚に増やす買い切りもあります。料金はアプリの中に出ます。' }}
+  faq={[
+    { q: '付けた評価は、ほかの人に見えますか？', a: '見えません。評価を公開したり、投稿したりする機能はありません。' },
+    { q: 'お店の口コミは見られますか？', a: '見られません。自分が食べて感じたことだけを残すためのアプリです。' },
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。クラウドへのバックアップを使うときだけ、Apple でのサインインと Pro が必要です。' },
+    { q: '評価の付け方は変えられますか？', a: '設定で、5段階と10段階を切り替えられます。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="次のごはんから、残そう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/maimeshi/privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/maimeshi/terms.html' },
+    { label: 'サポート', href: 'https://suaiillust-eng.github.io/maimeshi/support.html' },
+  ]}
+  relatedTitle="思い出を残す、SULab のアプリ"
+  related={['tabiato', 'uchinokozukan', 'cost-timeline']}
+  credit="画面のお店と評価は見本です。"
+>
+<div class="as-head">
+    <h2>今日は、どの順で選びますか？</h2>
+    <p>同じ4軒でも、並べ方で答えが変わります。</p>
+  </div>
+  <div class="tr-card menu">
+    <div class="tr-chips">
+      <button type="button" data-sort="star" aria-pressed="true">高評価順</button>
+      <button type="button" data-sort="km" aria-pressed="false">近い順</button>
+      <button type="button" data-sort="date" aria-pressed="false">時系列順</button>
+    </div>
+    <ol>
+      {shops.map((s) => (
+        <li data-star={s.star} data-km={s.km} data-date={s.date}>
+          <h3>{s.name}</h3>
+          <p class="star tr-num"><i style={`--p:${(s.star / 5) * 100}%`} aria-hidden="true">★★★★★</i>{s.star.toFixed(1)}</p>
+          <p class="meta tr-num"><span>{s.km.toFixed(1)} km</span><span>{s.date.replaceAll('-', '.')}</span><span>#{s.tag}</span></p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <p class="tr-note">お店・評価・距離は見本です。</p>
+
+  <style>
+    .menu { max-width: 760px; margin-inline: auto; }
+    .menu ol { list-style: none; margin: 22px 0 0; padding: 0; }
+    .menu li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; padding: 16px 4px; border-top: 1px dashed var(--rule); background: var(--card); }
+    .menu h3 { font-size: 18px; }
+    .menu p { margin: 0; }
+    .star { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+    .star i { font-style: normal; letter-spacing: 1px; background: linear-gradient(90deg, #e8941a var(--p), #eadbc8 var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; color: var(--sub); }
+  </style>
+  <script>
+    const menu = document.querySelector('.menu')!;
+    const ol = menu.querySelector('ol')!;
+    menu.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      menu.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const k = b.dataset.sort!;
+      const li = [...ol.children] as HTMLElement[];
+      const from = new Map(li.map((x) => [x, x.getBoundingClientRect().top]));
+      const v = (x: HTMLElement) => (k === 'date' ? -Date.parse(x.dataset.date!) : k === 'km' ? Number(x.dataset.km) : -Number(x.dataset.star));
+      li.sort((p, q) => v(p) - v(q)).forEach((x) => ol.append(x));
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      li.forEach((x) => x.animate([{ transform: `translateY(${from.get(x)! - x.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+    }));
+  </script>
+</AppSite>

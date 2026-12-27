@@ -2,7 +2,7 @@
 """X などにリンクを貼ったときのカードの画像（1200x630）を、アプリごとに作る。
     python3 scripts/generate-cards.py [データ雀の画面の置き場（play-store/raw）]
 - データ雀: public/apps/data-jong/site/card.png（引数を渡したときだけ作り直す）
-- ほかのアプリ: public/apps/<slug>/card.jpg（名前・一言・アイコン・1 枚目の画面。src/data/apps.ts から読む）
+- ほかのアプリ: public/apps/<slug>/card.jpg（専用の HP の入口の絵に、名前と一言を載せる。絵がまだ無いアプリは、アイコンと 1 枚目の画面。名前と一言は src/data/apps.ts から読む）
 """
 import os, re, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -62,9 +62,30 @@ def app_card(slug, name, tagline, icon, accent, shot):
     d.text((72, 562), 'SULab', font=F(7, 26), fill=(200, 206, 214))
     c.convert('RGB').save('%s/apps/%s/card.jpg' % (P, slug), quality=88, optimize=True)
 
+LIGHT = {'my-meshi': ((255, 247, 235), (90, 52, 30)), 'bodolink': ((242, 234, 218), (34, 43, 74)), 'cost-timeline': ((205, 212, 246), (31, 38, 80))}
+SHADE = {'tabiato': (12, 44, 74), 'uchinokozukan': (22, 14, 7), 'lexlinka': (10, 15, 50), 'combo-keisan': (5, 28, 19), 'setting-tool': (3, 5, 16), 'takken': (12, 40, 14), 'mahjong-league': (80, 14, 16), 'aillunote': (4, 4, 7)}
+LINES = {'setting-tool': ['設定判別', 'ツール'], 'uchinokozukan': ['うちの子', '図鑑'], 'cost-timeline': ['Cost', 'Timeline']}
+
+def hero_card(slug, name, tagline, icon):
+    """専用の HP の入口の絵を使ったカード"""
+    im = Image.open('%s/apps/%s/site/hero.webp' % (P, slug)).convert('RGB'); im = im.resize((1240, 698), Image.LANCZOS).crop((40, 34, 1240, 664)).convert('RGBA')
+    sh, fg = LIGHT.get(slug) or (SHADE.get(slug, (12, 14, 20)), WHITE); m = Image.new('L', (W, 1))
+    for x in range(W): m.putpixel((x, 0), round(235 * max(0, min(1, (700 - x) / 420))))
+    lay = Image.new('RGBA', (W, H), sh + (255,)); lay.putalpha(m.resize((W, H))); im.alpha_composite(lay); d = ImageDraw.Draw(im)
+    ic = Image.open('%s/apps/%s/site/icon.png' % (P, slug)).convert('RGBA').resize((104, 104), Image.LANCZOS); ls = LINES.get(slug, [name]); z = 84
+    while max(d.textlength(l, font=F(8, z)) for l in ls) > 440: z -= 2
+    tl = wrap(d, tagline, F(6, 27), 400); y = (H - (104 + 26 + round(z * 1.2) * len(ls) + 18 + 42 * len(tl))) // 2
+    im.alpha_composite(ic, (64, y)); y += 130
+    for l in ls: d.text((62, y), l, font=F(8, z), fill=fg); y += round(z * 1.2)
+    y += 18
+    for l in tl: d.text((64, y), l, font=F(6, 27), fill=fg); y += 42
+    im.convert('RGB').save('%s/apps/%s/card.jpg' % (P, slug), quality=88, optimize=True)
+
 if len(sys.argv) > 1: data_jong(sys.argv[1].rstrip('/'))
 src = open(R + '/src/data/apps.ts', encoding='utf8').read(); src = src[src.index('export const apps: App[]'):src.index('/** トップページで大きく紹介')]
 for b in re.split(r"\n  \{\n", src)[1:]:
     g = lambda k: (re.search(r"^    %s:\s*'([^']*)'" % k, b, re.M) or [None, ''])[1]
     shot = re.search(r"screenshots: \[\s*\{ src: '([^']+)'", b)
-    if g('slug') != 'data-jong': app_card(g('slug'), g('name'), g('tagline'), g('icon'), g('accent'), shot and shot[1]); print(g('slug'))
+    if g('slug') == 'data-jong': continue
+    if os.path.exists('%s/apps/%s/site/hero.webp' % (P, g('slug'))): hero_card(g('slug'), g('name'), g('tagline'), g('icon')); print(g('slug'))
+    else: app_card(g('slug'), g('name'), g('tagline'), g('icon'), g('accent'), shot and shot[1]); print(g('slug'))

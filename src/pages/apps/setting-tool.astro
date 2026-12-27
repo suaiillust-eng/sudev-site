@@ -1,0 +1,113 @@
+---
+// setting-tool の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-setting-tool
+import AppSite from '../../components/AppSite.astro';
+---
+
+<AppSite
+  slug="setting-tool"
+  title="設定判別ツール My Brain｜ベイズ推定で設定を推測"
+  description="回転数と小役の回数を数えながら、設定1〜6の可能性をベイズ推定で表示するパチスロの補助ツール。iPhone・iPad 対応。"
+  themeColor="#060a18"
+  stamp="パチスロの設定推測"
+  heading="設定判別<br>ツール"
+  lead={['数えたぶんだけ、', '答えが見えてくる。']}
+  heroAlt="設定判別ツールの画面。推測の結果、カウンター、機種の編集の3枚"
+  ios="26.5"
+  featuresTitle="打つ前から、帰ったあとまで"
+  featuresLead="数える、計算する、判断する。その全部を1つのアプリで。"
+  chapters={[
+    { label: '朝いち　登録する', title: ['見たいデータだけを、', '自分で決める。'], body: '小役やボーナスの確率を、設定1〜6ごとに登録します。項目の数に制限はありません。機械割も入れておけば、期待値まで計算できます。', shots: [{ src: 's1.webp', alt: '機種の小役とボーナス確率を編集する画面' }] },
+    { label: '実戦中　数える', title: ['押すだけの、', 'カウンター。'], body: '大きなボタンを押して数えるだけ。総回転数から、今の確率もその場で出ます。押しまちがえたら減算モードで戻せます。横画面でも使えます。', shots: [{ src: 's2.webp', alt: '総回転数とボーナス回数を数えるカウンターの画面' }] },
+    { label: 'やめどき　見きわめる', title: ['設定1〜6の可能性を、', 'パーセントで。'], body: '数えた回数がそのまま計算に入り、設定ごとの可能性、期待設定、期待機械割が出ます。「設定1はない」と分かったら、外して計算し直せます。', shots: [{ src: 's3.webp', alt: '期待設定4.6と設定ごとの可能性を表示した画面' }, { src: 's4.webp', alt: '回数を手で入力する画面' }] },
+  ]}
+  more={[
+    { title: '閉店までの期待差枚', body: '残り時間と期待機械割から計算します。閉店時刻と1時間の回転数は変えられます。' },
+    { title: 'ダイナミックアイランド', body: 'ほかの画面を見ながらでも数えられます（プレミアム）。' },
+    { title: '単独のカウンター', body: '機種を登録しなくても使える、数えるだけのカウンターが3つあります。' },
+    { title: 'データは端末の中だけ', body: '登録はいりません。機種の設定も、数えた記録も端末に保存されます。' },
+  ]}
+  tryLabel="推測してみる"
+  steps={[
+    { title: '機種を登録する', body: '小役やボーナスの確率を設定ごとに入れます。見本の機種も入っています。' },
+    { title: '打ちながら数える', body: 'カウンターのボタンを押していきます。' },
+    { title: '判別を見る', body: '回数が増えるほど、可能性の差がはっきりしていきます。' },
+  ]}
+  plan={{ title: '基本は、無料で', lead: 'たくさんの機種を打つ人には、プレミアムがあります。',
+    free: ['機種の登録 10件まで', '設定1〜6の推測', 'カウンター', '期待差枚は、広告を見ると30分間表示'], paidName: 'プレミアム',
+    paid: ['機種の登録が無制限', '閉店までの期待差枚をいつでも表示', 'ダイナミックアイランドでカウント', '広告なし'],
+    note: '無料版には広告が出ます。プレミアムは自動更新のサブスクリプションで、料金はアプリの中に出ます。' }}
+  faq={[
+    { q: '機種の解析値は入っていますか？', a: '見本の機種が2つ入っています。ほかの機種は、公表されている値などを自分で登録して使います。' },
+    { q: '結果はどのくらい当たりますか？', a: '入力した回数から計算した可能性です。回転数が少ないうちは大きくぶれます。実際の設定や、出玉を保証するものではありません。' },
+    { q: 'どうやって計算していますか？', a: 'ベイズ推定です。どの設定も同じ可能性から始めて、数えた回数がその設定でどれくらい起こりやすいかで、可能性を更新します。' },
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="次の台から、数えてみよう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/privacy-policy/mybrain-privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/privacy-policy/mybrain-terms.html' },
+  ]}
+  relatedTitle="数字で考える、SULab のアプリ"
+  related={['data-jong', 'combo-keisan', 'cost-timeline']}
+  credit="画面の機種と回数は見本です。計算の結果は目安です。"
+>
+<div class="as-head">
+    <h2>回数を動かすと、可能性が動く</h2>
+    <p>見本の機種で、アプリと同じベイズ推定をしています。</p>
+  </div>
+  <div class="tr-card st">
+    <div class="in">
+      <label>総回転数<output class="tr-num"></output><input type="range" name="g" min="500" max="9000" step="100" value="7000" /></label>
+      <label>BIG<output class="tr-num"></output><input type="range" name="b" min="0" max="50" value="27" /></label>
+      <label>REG<output class="tr-num"></output><input type="range" name="r" min="0" max="50" value="22" /></label>
+      <p class="ex">期待設定<b class="tr-num"></b></p>
+    </div>
+    <ol class="bars">{[1, 2, 3, 4, 5, 6].map((n) => <li><b class="tr-num"></b><i></i><span>設定{n}</span></li>)}</ol>
+  </div>
+  <p class="tr-note">確率は説明のための見本で、実在の機種の値ではありません。</p>
+
+  <style>
+    .st { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(24px, 5vw, 60px); align-items: center; }
+    .st label { display: grid; grid-template-columns: 1fr auto; font-weight: 700; margin-bottom: 18px; }
+    .st output { color: var(--hl); }
+    .st input { grid-column: 1 / -1; width: 100%; height: 34px; accent-color: #3c7bff; cursor: pointer; }
+    .st .ex { display: flex; align-items: baseline; gap: 16px; margin: 6px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); font-weight: 700; }
+    .st .ex b { font-size: 50px; line-height: 1.1; color: var(--hl); }
+    .bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(6px, 1.4vw, 14px); }
+    .bars li { display: flex; flex-direction: column; justify-content: flex-end; height: 300px; text-align: center; font-size: clamp(11.5px, 1.3vw, 14px); }
+    .bars i { display: block; margin: 6px 0 10px; border-radius: 6px 6px 2px 2px; background: linear-gradient(#5b95ff, #1f4fd0); box-shadow: 0 0 22px rgba(60, 123, 255, .45); transition: height .25s ease; }
+    .bars li.top i { background: linear-gradient(#ffd977, #f09a12); box-shadow: 0 0 26px rgba(255, 176, 32, .5); }
+    .bars span { white-space: nowrap; color: var(--sub); }
+    @media (max-width: 760px) { .st { grid-template-columns: 1fr; } .bars li { height: 230px; } }
+  </style>
+  <script>
+    const st = document.querySelector('.st')!;
+    const BIG = [287, 283, 277, 268, 259, 250];
+    const REG = [440, 400, 350, 310, 280, 255];
+    const inp = (n: string) => st.querySelector<HTMLInputElement>(`[name="${n}"]`)!;
+    const lis = [...st.querySelectorAll<HTMLElement>('.bars li')];
+    const draw = () => {
+      const [g, b, r] = ['g', 'b', 'r'].map((n) => Number(inp(n).value));
+      const lp = BIG.map((x, i) => b * Math.log(1 / x) + (g - b) * Math.log(1 - 1 / x) + r * Math.log(1 / REG[i]) + (g - r) * Math.log(1 - 1 / REG[i]));
+      const m = Math.max(...lp);
+      const w = lp.map((x) => Math.exp(x - m));
+      const s = w.reduce((x, y) => x + y, 0);
+      const p = w.map((x) => x / s);
+      const max = Math.max(...p);
+      const room = lis[0].clientHeight - 74;
+      lis.forEach((li, i) => {
+        li.querySelector('b')!.textContent = `${(p[i] * 100).toFixed(1)}%`;
+        li.querySelector<HTMLElement>('i')!.style.height = `${Math.max(3, Math.min(1, p[i] / .6) * room)}px`;
+        li.classList.toggle('top', p[i] === max);
+      });
+      st.querySelector('.ex b')!.textContent = p.reduce((a, x, i) => a + x * (i + 1), 0).toFixed(1);
+      const o = st.querySelectorAll('output');
+      o[0].textContent = `${g.toLocaleString()} G`;
+      o[1].textContent = b ? `${b} 回（1/${(g / b).toFixed(0)}）` : '0 回';
+      o[2].textContent = r ? `${r} 回（1/${(g / r).toFixed(0)}）` : '0 回';
+    };
+    st.addEventListener('input', draw);
+    draw();
+  </script>
+</AppSite>

@@ -1,0 +1,118 @@
+---
+// takken の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-takken
+import AppSite from '../../components/AppSite.astro';
+import { withBase } from '../../lib/url';
+const tiles = [
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ id: `m${n}`, name: `${n}萬` })),
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ id: `p${n}`, name: `${n}筒` })),
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ id: `s${n}`, name: `${n}索` })),
+  ...[['ton', '東'], ['nan', '南'], ['sha', '西'], ['pei', '北'], ['haku', '白'], ['hatsu', '發'], ['chun', '中']].map(([id, name]) => ({ id, name })),
+];
+---
+
+<AppSite
+  slug="takken"
+  title="卓見｜鳴き読み・山読み・手牌読みを鍛える麻雀アプリ"
+  description="4人の捨て牌を手出し・ツモ切りまで記録し、どの牌が何枚残っているかを見える形に。麻雀の「読み」を練習する横画面アプリ。iPhone・iPad 対応。"
+  themeColor="#133d18"
+  stamp="麻雀の「読み」の練習"
+  lead={['捨て牌は、', '相手の手牌を語っている。']}
+  heroAlt="麻雀卓に捨て牌が並び、その奥に透き通った相手の手牌が立っている"
+  ios="16.4"
+  featuresTitle="卓見で、できること"
+  featuresLead="打ち終わった一局を並べ直して、見えない牌を考える。じっくり読むための盤です。"
+  chapters={[
+    { label: '河を読む', title: ['手出しか、ツモ切りか。', 'そこまで残す。'], body: '4人全員の捨て牌を、手出しとツモ切りの区別まで記録します。リーチ、鳴き、ドラ表示牌も入れて、実際の一局をそのまま並べられます。', land: 'river.webp', shots: [{ src: 's-board.webp', alt: '4人の捨て牌を並べた卓の画面。ツモ切りの牌は暗く、リーチの牌は横向きに出ている' }] },
+    { label: '山を読む', title: ['あと何枚あるかを、', '数えなくていい。'], body: '場に見えている牌を合わせて、残りの枚数を自動で表にします。山に残っていそうな牌は、山の残り表に濃淡で書き込めます。', land: 'wall.webp', shots: [{ src: 's-remain.webp', alt: '残り枚数表。見えた牌が暗くなっている' }, { src: 's-yama.webp', alt: '山の残り表。牌ごとに、少なそうか多そうかが数字と濃淡で出ている' }] },
+    { label: '手牌を読む', title: ['相手の13枚を、', '組み立ててみる。'], body: '「この辺りを持っていそう」を、手牌構成の表に人ごとに書き込めます。仮の手牌を並べて、読みを形にすることもできます。', land: 'hand.webp', shots: [{ src: 's-yomi.webp', alt: '対面の仮の手牌と、手牌構成の表を入れる画面' }] },
+    { label: '答え合わせ', title: ['読みは、', '確かめて強くなる。'], body: '対局を保存するときに、実際の手牌も入れておけます。日をおいて読み直して、答え合わせ。気づいたことは「知識帳」に、カテゴリごとにためられます。', land: 'tile.webp', shots: [{ src: 's-replay.webp', alt: '保存した対局を開き、4人の実際の手牌を上に出した画面' }, { src: 's-memo.webp', alt: '知識帳に書いた読みのメモ' }] },
+  ]}
+  more={[
+    { title: '横画面専用', body: '卓をそのまま見渡せる横向きの画面。ネット麻雀のリプレイを見ながらの復習に向いています。' },
+    { title: '鳴きも細かく', body: 'ポン、チー、カン、加槓。鳴いたあとの最初の一打にも印が付きます。' },
+    { title: '知識帳', body: '「この切り順ならこの形が多い」といった気づきを、分けて書きためられます。' },
+    { title: '登録なしで始められる', body: 'アカウントはいりません。記録は端末の中だけに保存されます。' },
+  ]}
+  tryLabel="残り枚数を見る"
+  steps={[
+    { title: '捨て牌を並べる', body: 'リプレイを見ながら、4人の河を入れていきます。' },
+    { title: '読み盤を開く', body: '残り枚数を見て、持っていそうな所を塗ります。' },
+    { title: '保存して、答え合わせ', body: '実際の手牌とくらべて、読みを確かめます。' },
+  ]}
+  plan={{ title: '読む練習は、無料で', lead: 'たくさんの対局を残したい人には、プレミアムがあります。',
+    free: ['捨て牌の記録と、読み盤のすべて', '知識帳', '対局の保存 3件まで'], paidName: '卓見プレミアム',
+    paid: ['対局の保存が無制限', '広告なし'],
+    note: '無料版には広告が出ます。プレミアムは自動更新のサブスクリプションで、料金はアプリの中に出ます。' }}
+  faq={[
+    { q: '相手の手牌を自動で当ててくれますか？', a: '当てません。残り枚数を数えるところまでをアプリが受け持ち、読むのは自分です。読みを練習するためのアプリです。' },
+    { q: '対局しながら使えますか？', a: '打ち終わった対局を振り返るためのアプリです。対局中に使うことは想定していません。' },
+    { q: '三人麻雀に対応していますか？', a: '三人麻雀のための設定はありません。四人麻雀の卓で使うアプリです。' },
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。記録は端末の中だけに保存されます。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="昨日の一局を、読み直そう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/privacy-policy/takken-privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/privacy-policy/takken-terms.html' },
+    { label: 'サポート', href: 'https://suaiillust-eng.github.io/privacy-policy/takken-support.html' },
+  ]}
+  relatedTitle="SULab の麻雀アプリ"
+  related={['data-jong', 'combo-keisan', 'mahjong-league']}
+  credit="画面の対局とメモは見本です。"
+>
+<div class="as-head">
+    <h2>切られた牌は、もう山にない</h2>
+    <p>牌を押すと河に置かれ、残りの枚数が減ります。なくなった牌は、待ちにも使えません。</p>
+  </div>
+  <div class="tr-card tk">
+    <div class="grid">
+      {tiles.map((t) => (
+        <button type="button" data-id={t.id} data-left="4" aria-label={`${t.name}を切る。残り4枚`} data-name={t.name}>
+          <img src={withBase(`/brand/tiles/${t.id}.webp`)} alt="" width="90" height="120" loading="lazy" />
+          <span aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+      ))}
+    </div>
+    <div class="kawa">
+      <p class="tr-label">河<button type="button" class="undo">ひとつ戻す</button></p>
+      <div class="river"></div>
+    </div>
+  </div>
+  <p class="tr-note">アプリでは4人分の河と鳴きを合わせて、同じように残り枚数を数えます。</p>
+
+  <style is:global>
+    .tk .grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(4px, .9vw, 10px); max-width: 700px; margin-inline: auto; }
+    .tk .grid button { padding: 0; border: 0; background: none; cursor: pointer; transition: opacity .2s; }
+    .tk img { display: block; width: 100%; height: auto; border-radius: 5px; background: #fbf5e4; box-shadow: 0 2px 0 #cbbd97, 0 4px 0 #1f5c25; }
+    .tk .grid span { display: flex; justify-content: center; gap: 3px; margin-top: 10px; }
+    .tk .grid i { width: 7px; height: 7px; border-radius: 50%; background: #1f5c25; }
+    .tk .grid [data-left='3'] i:nth-child(n + 4), .tk .grid [data-left='2'] i:nth-child(n + 3), .tk .grid [data-left='1'] i:nth-child(n + 2), .tk .grid [data-left='0'] i { background: #d9d2ba; }
+    .tk .grid [data-left='0'] { opacity: .3; cursor: default; }
+    .tk .kawa { max-width: 700px; margin: 24px auto 0; padding: 16px 18px 20px; border-radius: 10px; background: linear-gradient(#2b6e31, #1f5c25); }
+    .tk .kawa .tr-label { display: flex; justify-content: space-between; align-items: center; color: #e6efdf; }
+    .tk .undo { font: inherit; padding: 6px 14px; min-height: 40px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .5); background: none; color: #fff; cursor: pointer; }
+    .tk .river { display: grid; grid-template-columns: repeat(auto-fill, 38px); gap: 8px 4px; min-height: 58px; }
+  </style>
+  <script>
+    const tk = document.querySelector('.tk')!;
+    const river = tk.querySelector('.river')!;
+    const set = (b: HTMLElement, n: number) => { b.dataset.left = String(n); b.setAttribute('aria-label', `${b.dataset.name}を切る。残り${n}枚`); };
+    const cut = (b: HTMLElement) => {
+      const n = Number(b.dataset.left);
+      if (!n) return;
+      set(b, n - 1);
+      const i = b.querySelector('img')!.cloneNode() as HTMLImageElement;
+      i.dataset.id = b.dataset.id; i.alt = b.dataset.name!; river.append(i);
+    };
+    tk.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+      if (!b) return;
+      if (b.dataset.id) return cut(b);
+      const last = river.lastElementChild as HTMLElement | null;
+      if (!last) return;
+      const src = tk.querySelector<HTMLElement>(`button[data-id="${last.dataset.id}"]`)!;
+      set(src, Number(src.dataset.left) + 1); last.remove();
+    });
+    ['pei', 'm9', 's1', 'haku', 'p9', 'm1', 'chun', 's9', 'p7', 'p7', 'p7', 'p7'].forEach((id) => cut(tk.querySelector<HTMLElement>(`button[data-id="${id}"]`)!));
+  </script>
+</AppSite>

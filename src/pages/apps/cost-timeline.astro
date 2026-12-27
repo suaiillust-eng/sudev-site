@@ -1,0 +1,92 @@
+---
+// cost-timeline の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-cost-timeline
+import AppSite from '../../components/AppSite.astro';
+
+const items = [{ n: '家賃', y: 85000, on: true }, { n: '保険', y: 12000, on: true }, { n: '電気', y: 8000, on: true }, { n: 'AIサービス', y: 2900, on: true }, { n: '動画配信', y: 1280, on: true }, { n: '音楽配信', y: 1080, on: false }, { n: 'スマホ', y: 3000, on: false }, { n: 'ジム', y: 7700, on: false }];
+const total = items.filter((i) => i.on).reduce((s, i) => s + i.y, 0);
+---
+
+<AppSite
+  slug="cost-timeline"
+  title="Cost Timeline｜サブスクと固定費をまとめて見える化"
+  description="家賃も光熱費もサブスクも、毎月の決まった支出をひとつの画面に。支払日の通知と、続けたらいくらになるかの予測つき。iPhone・iPad 対応。"
+  themeColor="#f3f5ff"
+  stamp="サブスクと固定費の管理"
+  heading="Cost<br>Timeline"
+  lead={['毎月、だまって出ていくお金を', '見えるところへ。']}
+  heroAlt="Cost Timeline の画面。今月の固定費、支払いのカレンダー、将来の予測の3枚"
+  ios="15.0"
+  featuresTitle="Cost Timeline で、できること"
+  featuresLead="今月いくら、次はいつ、この先いくら。固定費の全部が、時間の流れで見えます。"
+  chapters={[
+    { label: '今月', title: ['決まって出ていくお金が、', 'ひと目で分かる。'], body: '家賃、光熱費、通信費、保険、サブスク。月ごとの合計と、1年分の合計、カテゴリごとの内訳が出ます。毎週や3ヶ月ごと、1年ごとの支払いも、まとめて計算します。', shots: [{ src: 's1.webp', alt: '今月の固定費とカテゴリ別の内訳を表示した画面' }] },
+    { label: '次の支払日', title: ['いつ、何が落ちるか。', 'カレンダーで先に知る。'], body: '支払いの予定がカレンダーに並びます。支払日の前には通知でお知らせ。何日前の、何時に知らせるかは自分で決められます。', shots: [{ src: 's2.webp', alt: '支払いの予定が入ったカレンダーの画面' }] },
+    { label: '5年後', title: ['「月々これだけ」の、', '本当の大きさ。'], body: 'このまま続けると、3年後、5年後、10年後までにいくら払うことになるか。サービスごとに入れたり外したりして、くらべられます。', shots: [{ src: 's3.webp', alt: '今後5年で払う金額の予測を表示した画面' }] },
+    { label: '最初の登録', title: ['選ぶだけで、', '入れ終わる。'], body: 'よくあるサービスや支払いが、10のカテゴリに46件入っています。一覧にない物は、自分で入力できます。', shots: [{ src: 's4.webp', alt: '家賃や電気などを選んで追加する画面' }] },
+  ]}
+  more={[
+    { title: 'これまでの合計も', body: '始めた時期を入れると、今までに払った金額も分かります。「3年くらい前」のような、ざっくりした入力でも大丈夫です。' },
+    { title: '値上げを残す', body: '料金が変わったら履歴に。いつから、いくら上がったのかを見返せます。' },
+    { title: '解約したら', body: 'やめたサービスの記録を残しておくか、消すかを選べます。' },
+    { title: '登録なしで始められる', body: 'アカウントも、銀行やカードとの連携もいりません。入れた内容は端末の中に保存されます。' },
+  ]}
+  tryLabel="計算してみる"
+  steps={[
+    { title: '「追加」で選ぶ', body: '家賃やサブスクを、一覧から選びます。' },
+    { title: '金額と支払日を入れる', body: '毎月、毎年など、支払いの間隔も選べます。' },
+    { title: 'たまに見直す', body: '予測を見て、続ける物とやめる物を決めます。' },
+  ]}
+  plan={{ title: '固定費の見える化は、無料で', lead: 'もっと使いたい人には、有料のプランがあります。',
+    free: ['サービスの登録 20件まで', '月と年の集計', 'カレンダーと、支払日の通知', '3年・5年・10年の予測'], paidName: '有料プラン',
+    paid: ['登録が無制限', '投資に回した場合のシミュレーション', '広告を減らす、または消す'],
+    note: '毎月の支払いと、買い切り2種類があり、それぞれ中身が違います。くわしい違いと料金は、アプリの中でくらべられます。無料版には広告が出ます。' }}
+  faq={[
+    { q: '銀行やクレジットカードとつながりますか？', a: 'つながりません。金額は自分で入力します。口座やカードの番号を入れることはありません。' },
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。入れた内容は端末の中に保存されます。' },
+    { q: '毎年払いや、数ヶ月ごとの支払いも入れられますか？', a: '入れられます。毎週、毎月、3ヶ月ごと、半年ごと、毎年のほか、間隔を自分で決めることもできます。' },
+    { q: 'アプリから解約できますか？', a: '解約の手続きはできません。それぞれのサービスで解約したあとに、アプリの記録を「解約済み」にします。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="まず、今月の合計を見てみよう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/cost-timeline-pages/privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/cost-timeline-pages/terms.html' },
+  ]}
+  relatedTitle="SULab のほかのアプリ"
+  related={['my-meshi', 'setting-tool', 'lexlinka']}
+  credit="画面と計算の金額は見本です。サービスの名前は、各社の商標または登録商標です。"
+>
+<div class="as-head">
+    <h2>続けたら、いくらになる？</h2>
+    <p>払っている物を押してみてください。</p>
+  </div>
+  <div class="tr-card ct">
+    <div class="tr-chips">{items.map((i) => <button type="button" data-y={i.y} aria-pressed={i.on ? 'true' : 'false'}>{i.n}<small class="tr-num">¥{i.y.toLocaleString()}</small></button>)}</div>
+    <p class="now">毎月<b class="tr-num" data-x="1">¥{total.toLocaleString()}</b></p>
+    <ol>{[['1年', 12], ['3年', 36], ['5年', 60], ['10年', 120]].map(([l, m]) => <li><span>{l}</span><b class="tr-num" data-x={m}>¥{(total * Number(m)).toLocaleString()}</b></li>)}</ol>
+  </div>
+  <p class="tr-note">金額は見本です。値段が変わらないものとして計算しています。</p>
+
+  <style>
+    .ct small { margin-left: 8px; font-size: 12.5px; opacity: .85; }
+    .ct .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin: 28px 0 24px; font-weight: 700; }
+    .ct .now b { font-size: clamp(42px, 7vw, 68px); line-height: 1.15; color: var(--main); }
+    .ct ol { position: relative; list-style: none; margin: 0; padding: 30px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .ct ol::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 3px; background: var(--rule); }
+    .ct li { position: relative; }
+    .ct li::before { content: ''; position: absolute; top: -29px; left: 0; width: 19px; height: 19px; border-radius: 50%; background: #f0b93a; border: 3px solid #c98e14; }
+    .ct li span { display: block; font-size: 14px; color: var(--sub); font-weight: 700; }
+    .ct li b { font-size: clamp(18px, 2.4vw, 26px); }
+    @media (max-width: 760px) { .ct ol { grid-template-columns: 1fr; gap: 10px; padding: 0 0 0 34px; } .ct ol::before { left: 8px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; } .ct li::before { left: -34px; top: 14px; } .ct li b { font-size: 24px; } }
+  </style>
+  <script>
+    const ct = document.querySelector('.ct')!;
+    ct.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      const t = [...ct.querySelectorAll<HTMLElement>('button[aria-pressed="true"]')].reduce((s, x) => s + Number(x.dataset.y), 0);
+      ct.querySelectorAll<HTMLElement>('[data-x]').forEach((x) => { x.textContent = `¥${(t * Number(x.dataset.x)).toLocaleString()}`; });
+    });
+  </script>
+</AppSite>

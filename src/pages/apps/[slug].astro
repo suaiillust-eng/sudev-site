@@ -8,8 +8,9 @@ import { apps, type App } from '../../data/apps';
 import { withBase } from '../../lib/url';
 
 export function getStaticPaths() {
-  // データ雀は専用の HP（data-jong.astro）
-  return apps.filter((app) => app.slug !== 'data-jong').map((app) => ({ params: { slug: app.slug }, props: { app } }));
+  // 同じフォルダに <slug>.astro があるアプリは、専用の HP を使う（今は全部。新しいアプリは、作るまでこのページになる）
+  const own = Object.keys(import.meta.glob('./*.astro')).map((f) => f.slice(2, -6));
+  return apps.filter((app) => !own.includes(app.slug)).map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 
 interface Props {

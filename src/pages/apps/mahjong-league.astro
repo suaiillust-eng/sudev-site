@@ -1,0 +1,108 @@
+---
+// mahjong-league の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-mahjong-league
+import AppSite from '../../components/AppSite.astro';
+---
+
+<AppSite
+  slug="mahjong-league"
+  title="雀リーグ｜仲間内のリーグ戦のスコア記録・集計"
+  description="半荘ごとの点数を入れるだけで、シーズン成績・対戦成績・個人成績を自動で集計。定例の麻雀やサークルのリーグ戦に。iPhone・iPad 対応。"
+  themeColor="#5e1219"
+  stamp="仲間内の麻雀リーグに"
+  lead={['いつもの麻雀に、', 'シーズンと、優勝を。']}
+  heroAlt="赤い布の上に金の優勝杯と麻雀牌、点棒が置かれ、横のスマホにリーグの集計が表示されている"
+  ios="26.5"
+  featuresTitle="雀リーグで、できること"
+  featuresLead="点数を入れるだけ。面倒な計算と順位表づくりは、アプリが受け持ちます。"
+  chapters={[
+    { label: '第1節　入れる', title: ['半荘が終わったら、', '点数を入れるだけ。'], body: '参加した人を選んで、最後の持ち点を入力します。素点もポイントもその場で計算されて、合計がずれていればすぐに気づけます。', shots: [{ src: 's1.webp', alt: '4人の点数を入力する画面' }] },
+    { label: '第2節　競う', title: ['順位表が、', 'いつでも最新。'], body: 'シーズンの成績、対戦相手ごとの成績、個人の成績を自動で集計します。着順の移り変わりはグラフで。誰が誰に強いのかも、はっきりします。', shots: [{ src: 's2.webp', alt: 'シーズンの成績を順位表で表示した画面' }] },
+    { label: '第3節　分け合う', title: ['集計係を、', 'ひとりにしない。'], body: 'グループを共有すると、メンバー全員が同じ記録を見て、入力できます。共有コードを伝えるだけで、アカウントの登録はいりません。', shots: [{ src: 's3.webp', alt: 'グループの共有と対戦表のメニュー' }] },
+    { label: '第4節　こだわる', title: ['役満も、チョンボも、', 'うちの決まりで。'], body: '数えたいものを記録項目に足せます。持ち点、ウマ、丸め方、同点の扱い、ひとりあたりの上限半荘数まで、シーズンごとに決められます。', shots: [{ src: 's4.webp', alt: '役満やチョンボなどの記録項目とルールを表示した画面' }] },
+  ]}
+  more={[
+    { title: '順位だけで競う方式も', body: '点数で競うほかに、着順ごとのポイントだけで競う「順位制」も選べます。' },
+    { title: '対戦表を作る', body: '人数と半荘数から、組み合わせの表を作れます。' },
+    { title: '印刷できる', body: '順位表や個人成績を、A4の PDF にして印刷したり、送ったりできます。' },
+    { title: '消しても戻せる', body: 'まちがえて消した対局は、履歴から取り消せます。' },
+  ]}
+  tryLabel="計算してみる"
+  steps={[
+    { title: 'グループを作る', body: '名前を入れて、メンバーを名簿に加えます。' },
+    { title: '点数を入れる', body: '半荘ごとに4人の点数を入力して「記録」を押します。' },
+    { title: '共有する', body: '共有コードを仲間に送れば、みんなで同じ順位表を見られます。' },
+  ]}
+  plan={{ title: 'リーグは、無料で開ける', lead: '買い切りの追加が2つあります。毎月の支払いはありません。',
+    free: ['スコアの記録と、すべての集計', '共有グループ 1つまで', '自分だけのグループは、いくつでも', '印刷・対戦表・記録項目の追加'], paidName: '買い切りの追加',
+    paid: ['共有グループの追加（2つ目から）', '広告なし'],
+    note: '2つは別々に買えます。無料版には広告が出ます。2つ目以降の共有グループに参加する人も、それぞれ追加が必要です。料金はアプリの中に出ます。' }}
+  faq={[
+    { q: 'アカウントの登録は必要ですか？', a: 'いりません。共有も、共有コードだけでできます。' },
+    { q: '共有コードは、誰に教えてもいいですか？', a: 'コードを知っている人は誰でも記録を見て、書き換えられます。一緒に打つ仲間にだけ伝えてください。' },
+    { q: 'データ雀とは、何が違いますか？', a: '雀リーグは、決まった仲間とのリーグ戦の順位表を作るアプリです。データ雀は、卓での点数表示と、和了率や放銃率など自分の打ち方の分析が中心です。' },
+    { q: '点数計算はできますか？', a: '半荘が終わったときの持ち点から、ポイントを計算します。翻や符からの点数計算はできません。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="次の麻雀が、開幕戦だ。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/mahjong-league-support/privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/mahjong-league-support/terms.html' },
+  ]}
+  relatedTitle="SULab の麻雀アプリ"
+  related={['data-jong', 'combo-keisan', 'takken']}
+  credit="画面の名前と成績は見本です。"
+>
+<div class="as-head">
+    <h2>点数を入れると、順位が決まる</h2>
+    <p>100点単位で入れてください。25,000点持ち30,000点返し、ウマは10-30、トップにオカ20です。</p>
+  </div>
+  <div class="tr-card lg">
+    <div class="in">
+      {[['あい', 450], ['飯田', 220], ['上坂', 160], ['遠藤', 170]].map(([n, v]) => <label>{n}<input type="number" inputmode="numeric" step="1" value={v} /></label>)}
+    </div>
+    <p class="sum" role="status"></p>
+    <ol class="tb"></ol>
+  </div>
+  <p class="tr-note">名前は見本です。アプリでは、この計算がシーズンを通して積み上がります。</p>
+
+  <style is:global>
+    .lg { max-width: 820px; margin-inline: auto; }
+    .lg .in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .lg label { font-weight: 700; font-size: 15px; }
+    .lg input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; border: 1.5px solid var(--rule); border-radius: 8px; background: var(--page); color: var(--ink); }
+    .lg .sum { min-height: 1.9em; margin: 14px 0 10px; font-size: 14.5px; color: var(--sub); }
+    .lg .sum.ng { color: #b3261e; font-weight: 700; }
+    .lg .tb { list-style: none; margin: 0; padding: 0; }
+    .lg .tb li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; padding: 12px 6px; border-top: 1px solid var(--rule); font-size: 18px; font-weight: 700; }
+    .lg .tb li:first-child { background: linear-gradient(90deg, #fbeecb, transparent); }
+    .lg .tb small { font-size: 14px; color: var(--sub); }
+    .lg .tb b { font-size: 28px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .lg .tb b.minus { color: #b3261e; }
+    @media (max-width: 760px) { .lg .in { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script>
+    const lg = document.querySelector('.lg')!;
+    const inputs = [...lg.querySelectorAll('input')];
+    const sum = lg.querySelector('.sum')!;
+    const tb = lg.querySelector('.tb')!;
+    const uma = [30, 10, -10, -30];
+    const draw = () => {
+      const s = inputs.map((x, i) => ({ i, n: x.parentElement!.firstChild!.textContent!.trim(), v: Math.round(Number(x.value) || 0) }));
+      const t = s.reduce((a, x) => a + x.v, 0);
+      const ok = t === 1000;
+      sum.className = ok ? 'sum' : 'sum ng';
+      sum.textContent = ok ? '合計は1,000（100,000点）。合っています。' : `合計が1,000になっていません。${Math.abs(1000 - t).toLocaleString()}${t < 1000 ? '足りません' : '多いです'}。`;
+      if (!ok) return;
+      tb.replaceChildren(...s.sort((p, q) => q.v - p.v || p.i - q.i).map((x, k) => {
+        const pt = (x.v - 300) / 10 + uma[k] + (k === 0 ? 20 : 0);
+        const li = document.createElement('li');
+        const a = document.createElement('small'); a.textContent = `${k + 1}位`;
+        const n = document.createElement('span'); n.textContent = x.n;
+        const b = document.createElement('b'); b.textContent = (pt > 0 ? '+' : '') + pt.toFixed(1); if (pt < 0) b.className = 'minus';
+        li.append(a, n, b); return li;
+      }));
+    };
+    lg.addEventListener('input', draw);
+    draw();
+  </script>
+</AppSite>

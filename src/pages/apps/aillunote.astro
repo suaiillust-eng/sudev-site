@@ -1,0 +1,101 @@
+---
+// aillunote の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-aillunote
+import AppSite from '../../components/AppSite.astro';
+
+const cards = [
+  { t: '夕暮れの港町', tag: '背景・風景', c: '#46c27a', p: 'harbor town at dusk, warm window lights, calm sea, soft clouds, wide view, detailed', n: 'blurry, low quality, text, watermark' },
+  { t: '雨上がりの路地', tag: '背景・風景', c: '#46c27a', p: 'narrow alley after rain, wet cobblestones, reflections, morning light, quiet mood', n: 'people, blurry, low quality' },
+  { t: '旅する猫', tag: 'キャラクター', c: '#5b8cff', p: 'cat traveler, small backpack, straw hat, standing on a hill, gentle smile, storybook style', n: 'extra limbs, deformed, low quality' },
+  { t: '水彩の質感', tag: 'スタイル', c: '#f0b93a', p: 'watercolor, soft edges, paper texture, pastel palette, light wash', n: 'harsh shadow, 3d render, noise' },
+];
+const tags = ['すべて', ...new Set(cards.map((c) => c.tag))];
+---
+
+<AppSite
+  slug="aillunote"
+  title="AIlluNote｜AIイラストのプロンプトを整理して使うアプリ"
+  description="AIイラスト用のプロンプトをカテゴリとタグで整理して、押すだけでコピー。ネガティブプロンプトもセットで残せます。iPhone・iPad 対応。"
+  themeColor="#0c0813"
+  stamp="AIイラストのプロンプト帳"
+  lead={['うまくいった言葉を、', 'もう、なくさない。']}
+  heroAlt="黒い背景に広がる紫のインクと、保存したプロンプトを表示したスマホ"
+  ios="15.1"
+  featuresTitle="AIlluNote で、できること"
+  featuresLead="メモ帳に散らばったプロンプトを、使える形で1か所に。"
+  chapters={[
+    { label: '残す', title: ['プロンプトと、', '避けたい物をセットで。'], body: 'プロンプトとネガティブプロンプトを、ひとつの札に一緒に残せます。いつもの組み合わせが崩れません。', shots: [{ src: 's2.webp', alt: 'プロンプトとネガティブプロンプトを並べて表示した画面' }] },
+    { label: '使う', title: ['押したら、', 'もうコピーできている。'], body: '一覧からそのままコピーして、生成ツールに貼り付けるだけ。プロンプトとネガティブは、別々にコピーできます。', cut: true, shots: [{ src: 's1.webp', alt: '保存したプロンプトが一覧で並ぶ画面' }] },
+    { label: '見つける', title: ['増えても、', '散らからない。'], body: 'カテゴリとタグで分けて、よく使うものはお気に入りへ。タイトル、本文、タグのどれからでも探せます。', shots: [{ src: 's4.webp', alt: 'カテゴリの一覧画面' }, { src: 's3.webp', alt: 'お気に入りのプロンプトの一覧画面' }] },
+  ]}
+  more={[
+    { title: 'カテゴリは自分で', body: 'キャラクター、背景、スタイル。自分の作り方に合わせて分けられます。' },
+    { title: 'タグでしぼる', body: '上に並んだタグを押すだけで、使いたいプロンプトだけが残ります。' },
+    { title: 'お気に入り', body: 'いつも使うプロンプトは、お気に入りにまとめておけます。' },
+    { title: '生成ツールを選ばない', body: 'コピーして貼り付ける形なので、文字でプロンプトを入れるツールなら使えます。' },
+  ]}
+  tryLabel="コピーしてみる"
+  steps={[
+    { title: 'プロンプトを書く', body: 'うまくいった言葉を、忘れないうちに残します。' },
+    { title: 'カテゴリとタグを付ける', body: 'あとで探しやすいように分けておきます。' },
+    { title: 'コピーして貼る', body: '使いたい札のコピーを押して、生成ツールへ。' },
+  ]}
+  faq={[
+    { q: 'アプリの中でイラストを作れますか？', a: '作れません。プロンプトを整理して、すぐ使えるようにしておくためのアプリです。' },
+    { q: 'どの生成ツールで使えますか？', a: '文字を貼り付けられるツールなら使えます。特定のツールとつながる機能はありません。' },
+    { q: 'ネガティブプロンプトだけをコピーできますか？', a: 'できます。プロンプトとは別のボタンでコピーします。' },
+    { q: 'お金はかかりますか？', a: '無料でダウンロードできます。アプリには広告が出ます。' },
+    { q: 'Android でも使えますか？', a: '今は iPhone と iPad だけに対応しています。' },
+  ]}
+  closing="次の1枚の前に、書きとめよう。"
+  relatedTitle="SULab のほかのアプリ"
+  related={['lexlinka', 'uchinokozukan', 'tabiato']}
+  credit="画面のプロンプトは見本です。"
+>
+<div class="as-head">
+    <h2>しぼって、押して、貼るだけ</h2>
+    <p>見本の札です。コピーのボタンは、ここでも本当に使えます。</p>
+  </div>
+  <div class="ai">
+    <div class="tr-chips">{tags.map((t, i) => <button type="button" data-t={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+    <ul>
+      {cards.map((c) => (
+        <li class="tr-card" data-tag={c.tag}>
+          <h3>{c.t}</h3><p class="cat"><i style={`background:${c.c}`}></i>{c.tag}</p>
+          <p class="p" lang="en">{c.p}</p>
+          <div class="tr-chips"><button type="button" data-copy={c.p}>コピー</button><button type="button" data-copy={c.n}>ネガティブをコピー</button></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="tr-note" role="status" data-msg>コピーしたら、メモなどに貼り付けて確かめてみてください。</p>
+
+  <style>
+    .ai > .tr-chips { justify-content: center; margin-bottom: 26px; }
+    .ai > .tr-chips button { color: #fff; border-color: rgba(255, 255, 255, .4); }
+    .ai > .tr-chips button[aria-pressed='true'] { background: #fff; color: #361466; border-color: #fff; }
+    .ai ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; min-height: 480px; align-content: start; }
+    .ai li { padding: 22px 24px; } .ai li[hidden] { display: none; }
+    .ai h3 { font-size: 19px; }
+    .cat { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 13px; color: var(--sub); } .cat i { width: 10px; height: 10px; border-radius: 50%; }
+    .ai .p { margin: 14px 0 18px; padding: 14px 16px; border-radius: 10px; background: var(--page); border: 1px solid var(--rule); font-size: 14.5px; line-height: 1.7; }
+    @media (max-width: 760px) { .ai ul { grid-template-columns: 1fr; min-height: 0; } }
+  </style>
+  <script>
+    const ai = document.querySelector('.ai')!;
+    const msg = document.querySelector('[data-msg]')!;
+    ai.addEventListener('click', async (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+      if (!b) return;
+      if (b.dataset.t) {
+        ai.querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        ai.querySelectorAll<HTMLElement>('li').forEach((l) => { l.hidden = b.dataset.t !== 'すべて' && l.dataset.tag !== b.dataset.t; });
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        const t = b.textContent; b.textContent = 'コピーしました'; msg.textContent = `コピーしました: ${b.dataset.copy}`;
+        setTimeout(() => { b.textContent = t; }, 1400);
+      } catch { msg.textContent = 'コピーできませんでした。文字を選んでコピーしてください。'; }
+    });
+  </script>
+</AppSite>

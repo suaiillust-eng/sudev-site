@@ -1,0 +1,104 @@
+---
+// bodolink の専用 HP。骨組みは components/AppSite.astro、色は styles/app-site.css の .as-bodolink
+import AppSite from '../../components/AppSite.astro';
+import games from '../../data/app-sites/bodolink.json';
+---
+
+<AppSite
+  slug="bodolink"
+  title="BodoLink｜ボードゲーム会・サークルの管理アプリ"
+  description="候補日を押すだけの日程調整と、集まったメンバーの所持ゲームから選べる「今日遊べるゲーム」。ボードゲーム会のためのアプリです。iPhone・iPad 対応。"
+  themeColor="#fff6e8"
+  stamp="ボードゲーム会のアプリ"
+  lead={['いつ集まる？　何で遊ぶ？', 'その2つを、すぐ決める。']}
+  heroAlt="青いコマの中にひとつだけ赤いコマが混じる様子と、ゲーム会のカレンダーを表示したスマホ"
+  ios="16.4"
+  featuresTitle="BodoLink で、できること"
+  featuresLead="日程の相談も、持ち寄るゲームの相談も、もう流れていきません。"
+  chapters={[
+    { label: 'ラウンド1　日を決める', title: ['行ける日を、', '押すだけ。'], body: 'カレンダーに候補日を置くと、メンバーは参加できる日を押すだけ。人数を見て、開催日を確定できます。長いやりとりはいりません。', shots: [{ src: 's4.webp', alt: '候補日と参加人数が並ぶゲーム会カレンダー' }] },
+    { label: 'ラウンド2　集まる', title: ['当日の連絡も、', 'ひとつの場所に。'], body: '参加・不参加・未定の返事、場所とメモ、コメント。その日のことは、その日のページにまとまります。', shots: [{ src: 's3.webp', alt: '参加者の返事と今日遊べるゲームを表示した画面' }] },
+    { label: 'ラウンド3　選ぶ', title: ['みんなの棚から、', '今日のゲームを選ぶ。'], body: 'メンバーがそれぞれ持っているゲームを登録しておくと、集まった顔ぶれの中から遊べるゲームが出てきます。人数、時間、タグで絞り込めます。', shots: [{ src: 's1.webp', alt: '持っているゲームの一覧を人数や時間で絞り込む画面' }, { src: 's2.webp', alt: 'タグで絞り込んだゲームの一覧' }] },
+  ]}
+  more={[
+    { title: '103タイトルを収録', body: '人数・時間・タグまで入ったゲームの一覧から選んで登録できます。ない物は手で入れられます。' },
+    { title: '遊んだ記録', body: 'いつ、何を遊んだかを残して、あとから振り返れます。' },
+    { title: 'ひとりでも使える', body: '持っているゲームの整理と記録は、サインインなしで使えます。' },
+    { title: '招待はコードで', body: '招待コードを伝えるだけで、グループに入ってもらえます。参加にお金はかかりません。' },
+  ]}
+  tryLabel="ゲームを選んでみる"
+  steps={[
+    { title: '持っているゲームを登録', body: 'プリセットから選べば、人数も時間も入っています。' },
+    { title: 'グループに招待する', body: '招待コードを、いつもの仲間に送ります。' },
+    { title: '候補日を置く', body: '返事がそろったら、開催日を確定します。' },
+  ]}
+  faq={[
+    { q: 'お金はかかりますか？', a: '無料で使えます。有料のプランはありません。アプリには広告が出ます。' },
+    { q: 'アカウントの登録は必要ですか？', a: 'ゲームの整理と記録は、登録なしで使えます。グループの機能を使うときは、Apple か Google でのサインインが必要です。' },
+    { q: 'グループはいくつ作れますか？', a: '作れるのは今のところ1つまでです。ほかの人のグループには、いくつでも参加できます。' },
+    { q: '機種変更をしたら、記録はどうなりますか？', a: 'グループの情報はサインインすると戻ります。サインインせずに使っている記録は端末の中だけにあるので、引き継がれません。' },
+    { q: 'アプリの中でゲームを遊べますか？', a: '遊べません。集まって遊ぶための、日程とゲームの管理アプリです。' },
+  ]}
+  closing="次のゲーム会、もう決めよう。"
+  links={[
+    { label: 'プライバシーポリシー', href: 'https://suaiillust-eng.github.io/bodolink-support/privacy.html' },
+    { label: '利用規約', href: 'https://suaiillust-eng.github.io/bodolink-support/terms.html' },
+    { label: 'サポート', href: 'https://suaiillust-eng.github.io/bodolink-support/' },
+    { label: 'アカウントの削除', href: 'https://suaiillust-eng.github.io/bodolink-support/account-deletion.html' },
+  ]}
+  relatedTitle="集まって遊ぶ人の、SULab のアプリ"
+  related={['data-jong', 'mahjong-league', 'my-meshi']}
+  credit="画面の名前と予定は見本です。ゲームの名前は、各社の商標または登録商標です。"
+>
+<div class="as-head">
+    <h2>今日、何で遊ぶ？</h2>
+    <p>人数と時間を選ぶと、収録している{games.length}タイトルから、遊べるゲームが残ります。</p>
+  </div>
+  <div class="tr-card gm">
+    <div class="q">
+      <div><p class="tr-label">集まった人数</p><div class="tr-chips" data-k="n">{[2, 3, 4, 5, 6, 8].map((n) => <button type="button" data-v={n} aria-pressed={n === 4 ? 'true' : 'false'}>{n}人</button>)}</div></div>
+      <div><p class="tr-label">かけられる時間</p><div class="tr-chips" data-k="t">{[15, 30, 60, 120].map((t) => <button type="button" data-v={t} aria-pressed={t === 30 ? 'true' : 'false'}>{t}分以内</button>)}</div></div>
+    </div>
+    <p class="hit"><b class="tr-num">{games.filter((g) => g.a <= 4 && g.b >= 4 && g.m <= 30).length}</b>タイトル</p>
+    <ul>
+      {games.map((g) => (
+        <li data-a={g.a} data-b={g.b} data-m={g.m} hidden={!(g.a <= 4 && g.b >= 4 && g.m <= 30)}>
+          <h3>{g.t}</h3><p class="tr-num">{g.a === g.b ? g.a : `${g.a}〜${g.b}`}人・{g.n === g.m ? g.m : `${g.n}〜${g.m}`}分</p><p class="g">{g.g.map((x) => <span>#{x}</span>)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="tr-note">アプリでは、参加するメンバーが持っているゲームの中から選べます。</p>
+
+  <style>
+    .gm .q { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 34px; }
+    .hit { margin: 26px 0 12px; font-weight: 700; }
+    .hit b { margin-right: 6px; font-size: 46px; line-height: 1; color: var(--main); font-family: var(--hfont); }
+    .gm ul { list-style: none; margin: 0; padding: 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; height: 380px; overflow-y: auto; align-content: start; overscroll-behavior: auto; }
+    .gm li { padding: 14px 16px; border-radius: 12px; background: var(--page); border: 1px solid var(--rule); }
+    .gm li[hidden] { display: none; }
+    .gm h3 { font-size: 15.5px; line-height: 1.5; }
+    .gm li p { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--sub); }
+    .gm .g { display: flex; flex-wrap: wrap; gap: 0 8px; color: var(--main) !important; }
+    @media (max-width: 760px) { .gm .q { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+    const gm = document.querySelector('.gm')!;
+    const cur: Record<string, number> = { n: 4, t: 30 };
+    gm.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+      if (!b) return;
+      const row = b.closest<HTMLElement>('[data-k]')!;
+      row.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cur[row.dataset.k!] = Number(b.dataset.v);
+      let hit = 0;
+      gm.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const ok = Number(li.dataset.a) <= cur.n && Number(li.dataset.b) >= cur.n && Number(li.dataset.m) <= cur.t;
+        li.hidden = !ok;
+        if (ok) hit += 1;
+      });
+      gm.querySelector('.hit b')!.textContent = String(hit);
+      gm.querySelector('ul')!.scrollTop = 0;
+    });
+  </script>
+</AppSite>
