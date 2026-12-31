@@ -20,7 +20,9 @@ const img = (slug: string, name: string) => withBase(`/apps/${slug}/site/${name}
         <div class="copy">
           <h2 class={app.name.length > 9 ? 'long' : undefined}>{app.name}</h2>
           <p class="stamp">{scene.stamp}</p>
-          <a href={withBase(`/apps/${app.slug}/`)} aria-label={`${app.name} をくわしく見る`}>くわしく見る</a>
+          {app.siteUrl
+            ? <a href={app.siteUrl} target="_blank" rel="noopener" aria-label={`${app.name} の公式サイトを見る`}>公式サイトを見る</a>
+            : <a href={withBase(`/apps/${app.slug}/`)} aria-label={`${app.name} をくわしく見る`}>くわしく見る</a>}
         </div>
       </article>
     ))}
