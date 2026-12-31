@@ -58,13 +58,21 @@ const groups = [
 
 const homeApps = (): HomeApp[] => [...releasedApps(), ...ownSites];
 
-export const sceneApps = () => {
+/** いちばん上に大きく並べる「今いち押しの作品」（2つ。左から順） */
+const picks = ['bodoge-yokocho', 'data-jong'];
+
+const withScene = (slugs: string[]) => {
   const released = homeApps();
-  return Object.keys(scenes)
+  return slugs
     .map((slug) => released.find((a) => a.slug === slug))
     .filter((a): a is HomeApp => Boolean(a))
     .map((app) => ({ app, scene: scenes[app.slug] }));
 };
+
+export const pickApps = () => withScene(picks);
+
+/** 切り替わる入口に出すもの（いち押しは上に大きく出ているので除く） */
+export const sceneApps = () => withScene(Object.keys(scenes).filter((s) => !picks.includes(s)));
 
 export const appGroups = () => {
   const released = homeApps();
