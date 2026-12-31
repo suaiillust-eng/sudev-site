@@ -23,12 +23,16 @@ export interface HomeApp {
   name: string;
   icon: string;
   tagline: string;
+  /** くわしい説明（いち押しの欄に出る） */
+  summary: string;
   siteUrl?: string;
 }
 
 /** 専用の公式サイトを別に持つアプリ（公開前でもここに書けばトップに出る）。色と一言は scenes に足す */
 const ownSites: HomeApp[] = [
-  { slug: 'bodoge-yokocho', name: 'ボドゲ横丁', icon: '/apps/bodoge-yokocho.png', tagline: 'サークルのボードゲームで遊べる横丁', siteUrl: 'https://bodoge-yokocho.web.app/' },
+  { slug: 'bodoge-yokocho', name: 'ボドゲ横丁', icon: '/apps/bodoge-yokocho.png', tagline: 'サークルのボードゲームで遊べる横丁',
+    summary: 'いろいろなサークルが作ったボードゲームを、スマホで遊べるアプリです。ひとりのときは CPU と、グループを作れば仲間とオンラインで対戦できます。1人が作品を持っていれば、同じ卓のみんなで遊べます。ただいま開店の準備中です。',
+    siteUrl: 'https://bodoge-yokocho.web.app/' },
 ];
 
 /** 並び順が、そのまま入口のアイコンの並び順になる */
@@ -58,21 +62,18 @@ const groups = [
 
 const homeApps = (): HomeApp[] => [...releasedApps(), ...ownSites];
 
-/** いちばん上に大きく並べる「今いち押しの作品」（2つ。左から順） */
+/** 切り替わる入口の下に、説明つきで並べる「今いち押しの作品」（2つ。左から順） */
 const picks = ['bodoge-yokocho', 'data-jong'];
 
-const withScene = (slugs: string[]) => {
+export const sceneApps = () => {
   const released = homeApps();
-  return slugs
+  return Object.keys(scenes)
     .map((slug) => released.find((a) => a.slug === slug))
     .filter((a): a is HomeApp => Boolean(a))
     .map((app) => ({ app, scene: scenes[app.slug] }));
 };
 
-export const pickApps = () => withScene(picks);
-
-/** 切り替わる入口に出すもの（いち押しは上に大きく出ているので除く） */
-export const sceneApps = () => withScene(Object.keys(scenes).filter((s) => !picks.includes(s)));
+export const pickApps = () => picks.map((slug) => homeApps().find((a) => a.slug === slug)).filter((a): a is HomeApp => Boolean(a));
 
 export const appGroups = () => {
   const released = homeApps();

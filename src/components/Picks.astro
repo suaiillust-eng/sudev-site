@@ -1,48 +1,39 @@
 ---
 /**
- * トップのいちばん上に大きく並べる「今いち押しの作品」。どれを出すかは data/home.ts の picks。
- * 絵はアプリの専用 HP と同じ hero-tall.webp。パソコンでは横に、スマホでは縦に並ぶ。
+ * 「今いち押しの作品」。切り替わる入口の下に、アイコンとくわしい説明で2つ並べる。どれを出すかは data/home.ts の picks。
  */
 import { pickApps } from '../data/home';
 import { withBase } from '../lib/url';
 ---
 
-<section class="picks" aria-labelledby="picks-title">
-  <h2 id="picks-title">今いち押しの作品</h2>
-  <ul>
-    {pickApps().map(({ app, scene }) => (
-      <li>
-        <a
-          href={app.siteUrl ?? withBase(`/apps/${app.slug}/`)}
-          {...(app.siteUrl && { target: '_blank', rel: 'noopener' })}
-          style={`--scrim: ${scene.scrim}; --fg: ${scene.fg}`}
-        >
-          <img src={withBase(`/apps/${app.slug}/site/hero-tall.webp`)} alt="" width="1170" height="2000" fetchpriority="high" />
-          <span class="copy">
-            <strong>{app.name}</strong>
-            <span class="stamp">{scene.stamp}</span>
-            <span class="go">{app.siteUrl ? '公式サイトを見る' : 'くわしく見る'}</span>
-          </span>
-        </a>
-      </li>
-    ))}
-  </ul>
-</section>
+<ul class="picks">
+  {pickApps().map((app) => (
+    <li>
+      <a href={app.siteUrl ?? withBase(`/apps/${app.slug}/`)} {...(app.siteUrl && { target: '_blank', rel: 'noopener' })}>
+        <img src={withBase(app.icon)} alt="" width="104" height="104" loading="lazy" decoding="async" />
+        <span class="copy">
+          <strong>{app.name}</strong>
+          <span class="tagline">{app.tagline}</span>
+          <span class="text">{app.summary}</span>
+          <span class="go">{app.siteUrl ? '公式サイトを見る' : 'くわしく見る'}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
 
 <style>
-  h2 { margin-bottom: 18px; font-size: clamp(19px, 2vw, 26px); font-weight: 800; }
-  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); list-style: none; margin: 0; padding: 0; }
-  a { position: relative; display: flex; align-items: flex-end; height: clamp(460px, 66vh, 660px); border-radius: 28px; overflow: hidden; color: var(--fg); background: rgb(var(--scrim)); text-decoration: none; box-shadow: 0 24px 60px rgba(24, 32, 44, .18); }
-  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .5s ease; }
-  a:hover img { transform: scale(1.03); }
-  a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(var(--scrim) / .96) 0%, rgb(var(--scrim) / .84) 26%, rgb(var(--scrim) / 0) 56%); }
-  .copy { position: relative; z-index: 1; padding: 0 clamp(22px, 3vw, 40px) clamp(24px, 3vw, 38px); }
-  strong { display: block; font-size: clamp(34px, 4vw, 54px); font-weight: 800; line-height: 1.2; }
-  .stamp { display: block; margin: 8px 0 20px; font-size: clamp(15.5px, 1.4vw, 18px); font-weight: 600; line-height: 1.65; }
-  .go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--fg); color: rgb(var(--scrim)); font-size: 15px; font-weight: 700; }
-  @media (max-width: 760px) {
-    ul { grid-template-columns: minmax(0, 1fr); }
-    a { height: 112vw; max-height: 520px; border-radius: 22px; }
+  .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 88px); list-style: none; margin: clamp(28px, 3.4vw, 44px) 0 0; padding: 0; }
+  a { display: flex; align-items: flex-start; gap: clamp(18px, 2.2vw, 28px); text-decoration: none; }
+  img { flex: none; width: 104px; height: 104px; border-radius: 23%; box-shadow: var(--shadow-icon); transition: transform .2s ease; }
+  a:hover img { transform: translateY(-3px); }
+  .copy { min-width: 0; }
+  strong { display: block; font-size: clamp(21px, 2vw, 25px); font-weight: 800; line-height: 1.35; }
+  .tagline { display: block; margin-top: 4px; font-size: 15px; font-weight: 700; line-height: 1.6; word-break: auto-phrase; }
+  .text { display: block; margin-top: 10px; font-size: 15px; line-height: 1.8; color: var(--text-muted); }
+  .go { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 860px) {
+    .picks { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    img { width: 76px; height: 76px; }
   }
-  @media (prefers-reduced-motion: reduce) { img { transition: none; } a:hover img { transform: none; } }
 </style>
