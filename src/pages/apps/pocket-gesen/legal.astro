@@ -1,0 +1,59 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { site } from '../../../data/site';
+import { withBase } from '../../../lib/url';
+
+/** 内容を変えたときは、この日付を更新する */
+const updatedAt = '2027年1月2日';
+---
+
+<Base
+  title="特定商取引法に基づく表記（ポケットゲーセン）"
+  description="iPhone アプリ「ポケットゲーセン」の、特定商取引法に基づく表記です。"
+  path="/apps/pocket-gesen/legal"
+>
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">ポケットゲーセン</p>
+      <h1 class="section-title">特定商取引法に基づく表記</h1>
+      <p class="updated">最終更新日：{updatedAt}</p>
+
+      <table>
+        <tbody>
+          <tr><th scope="row">販売業者</th><td>藤倉聖也（SULab）</td></tr>
+          <tr><th scope="row">運営責任者</th><td>藤倉聖也</td></tr>
+          <tr><th scope="row">所在地</th><td>請求が正当である場合に、遅滞なく電子メールで開示します</td></tr>
+          <tr><th scope="row">電話番号</th><td>請求が正当である場合に、遅滞なく電子メールで開示します</td></tr>
+          <tr><th scope="row">メールアドレス</th><td><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></td></tr>
+          <tr><th scope="row">販売する物</th><td>ゲームの中で使う「広告スキップ券 200枚」。1枚で、動画広告1回分のごほうびを、広告を見ずに受け取れます</td></tr>
+          <tr><th scope="row">販売価格</th><td>1,000円（税込）。購入の画面にも表示します</td></tr>
+          <tr><th scope="row">商品代金以外に必要な料金</th><td>インターネットの通信料（お客さまのご負担）</td></tr>
+          <tr><th scope="row">支払方法</th><td>App Store の決済（Apple アカウントに登録した支払方法）</td></tr>
+          <tr><th scope="row">支払時期</th><td>App Store の定めによります</td></tr>
+          <tr><th scope="row">引渡時期</th><td>決済の完了後、すぐに使えます</td></tr>
+          <tr><th scope="row">使う期限</th><td>ありません。ただし券は iPhone の中にだけ保存されるため、アプリを削除したときや機種を変えたときはなくなります</td></tr>
+          <tr><th scope="row">返品・キャンセル</th><td>デジタルコンテンツの性質上、購入後の返品・キャンセルはできません。返金は App Store の返金の手続きによります</td></tr>
+          <tr><th scope="row">動作環境</th><td>iOS 15.0 以降の iPhone</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top: 24px">お問い合わせは、<a href={withBase('/contact')}>お問い合わせの頁</a>からもお送りいただけます。</p>
+
+      <p class="sign">SULab</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 720px; }
+  .updated { color: var(--text-dim); font-size: 13px; margin: 12px 0 36px; }
+  h2 { font-size: 17px; font-weight: 700; margin: 34px 0 10px; }
+  p, li { color: var(--text-muted); font-size: 14.5px; }
+  p { margin: 0 0 10px; }
+  a { color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 14px 10px; border-bottom: 1px solid var(--line); line-height: 1.8; }
+  th { width: 32%; font-weight: 700; }
+  td { color: var(--text-muted); }
+  .sign { margin-top: 40px; color: var(--text-dim); font-size: 13px; }
+</style>
